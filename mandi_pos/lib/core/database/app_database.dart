@@ -270,6 +270,143 @@ class LedgerEntries extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+/// POS invoices supporting Wholesale (Bori/Mun, Kaat, Arhat, Mazdoori, Kiraya)
+/// and Retail (Kg/Packet) billing.
+@DataClassName('Invoice')
+class Invoices extends Table {
+  @override
+  String get tableName => 'invoices';
+
+  TextColumn get id => text().clientDefault(generateUuidV7)();
+  TextColumn get invoiceNumber => text()();
+
+  /// `'wholesale'` or `'retail'`.
+  TextColumn get invoiceMode => text().withDefault(const Constant('wholesale'))();
+
+  /// `'sale'` or `'purchase'`.
+  TextColumn get transactionType => text().withDefault(const Constant('sale'))();
+
+  TextColumn get partyId => text()();
+  TextColumn get godownId => text().nullable()();
+
+  IntColumn get subtotalPaisa => integer().withDefault(const Constant(0))();
+  IntColumn get arhatCommissionBps => integer().withDefault(const Constant(0))();
+  IntColumn get arhatCommissionPaisa => integer().withDefault(const Constant(0))();
+  IntColumn get mazdooriPaisa => integer().withDefault(const Constant(0))();
+  IntColumn get kirayaPaisa => integer().withDefault(const Constant(0))();
+  IntColumn get discountPaisa => integer().withDefault(const Constant(0))();
+  IntColumn get netTotalPaisa => integer().withDefault(const Constant(0))();
+  IntColumn get paidPaisa => integer().withDefault(const Constant(0))();
+
+  TextColumn get paymentMethod => text().withDefault(const Constant('cash'))();
+  TextColumn get status => text().withDefault(const Constant('posted'))();
+  TextColumn get notes => text().nullable()();
+
+  DateTimeColumn get invoiceDate => dateTime().clientDefault(DateTime.now)();
+  DateTimeColumn get createdAt => dateTime().clientDefault(DateTime.now)();
+  DateTimeColumn get updatedAt => dateTime().clientDefault(DateTime.now)();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// Line items belonging to a POS [Invoices] record.
+@DataClassName('InvoiceItem')
+class InvoiceItems extends Table {
+  @override
+  String get tableName => 'invoice_items';
+
+  TextColumn get id => text().clientDefault(generateUuidV7)();
+  TextColumn get invoiceId => text()();
+  TextColumn get commodityId => text()();
+  TextColumn get packingId => text().nullable()();
+  TextColumn get godownId => text()();
+
+  /// `'wholesale'` or `'retail'`.
+  TextColumn get unitMode => text().withDefault(const Constant('wholesale'))();
+  TextColumn get unitLabel => text()();
+
+  /// Whole bori/bag count (wholesale) or integer packet count (retail).
+  IntColumn get boriCount => integer().withDefault(const Constant(0))();
+
+  /// Quantity in thousandths of a unit (e.g. `2500` = `2.5` units in retail).
+  IntColumn get quantityMilli => integer().withDefault(const Constant(0))();
+
+  IntColumn get grossWeightGrams => integer()();
+  IntColumn get kaatTareGrams => integer().withDefault(const Constant(0))();
+  IntColumn get netWeightGrams => integer()();
+
+  /// Rate in integer paisa per [rateUnitGrams] (e.g. per 40kg Mun or per packing).
+  IntColumn get ratePaisa => integer()();
+  IntColumn get rateUnitGrams =>
+      integer().withDefault(const Constant(MandiMath.defaultGramsPerMun))();
+  IntColumn get lineTotalPaisa => integer()();
+
+  DateTimeColumn get createdAt => dateTime().clientDefault(DateTime.now)();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// POS Khata (party financial ledger) entries written atomically with [Invoices].
+@DataClassName('KhataEntry')
+class KhataEntries extends Table {
+  @override
+  String get tableName => 'khata_entries';
+
+  TextColumn get id => text().clientDefault(generateUuidV7)();
+  TextColumn get partyId => text()();
+  TextColumn get invoiceId => text().nullable()();
+  TextColumn get voucherId => text().nullable()();
+
+  /// `'sale_debit'`, `'purchase_credit'`, `'receipt_credit'`,
+  /// `'payment_debit'`, or `'adjustment'`.
+  TextColumn get entryType => text()();
+
+  IntColumn get debitPaisa => integer().withDefault(const Constant(0))();
+  IntColumn get creditPaisa => integer().withDefault(const Constant(0))();
+  TextColumn get paymentMethod => text().nullable()();
+  TextColumn get description => text().nullable()();
+
+  DateTimeColumn get entryDate => dateTime().clientDefault(DateTime.now)();
+  DateTimeColumn get createdAt => dateTime().clientDefault(DateTime.now)();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// Empty bag (Bardana) movements per party/godown (e.g. Jute Bori, Katta).
+@DataClassName('BardanaMovement')
+class BardanaMovements extends Table {
+  @override
+  String get tableName => 'bardana_movements';
+
+  TextColumn get id => text().clientDefault(generateUuidV7)();
+  TextColumn get partyId => text()();
+  TextColumn get godownId => text().nullable()();
+  TextColumn get invoiceId => text().nullable()();
+  TextColumn get commodityId => text().nullable()();
+  TextColumn get packingId => text().nullable()();
+
+  /// E.g. `'100kg Bori'`, `'50kg Katta'`, `'Jute Bori'`.
+  TextColumn get bardanaType => text()();
+
+  /// Signed change in bag count (`-` issued to customer, `+` returned/received).
+  IntColumn get quantityDelta => integer()();
+
+  /// `'sale_out'`, `'purchase_in'`, `'return_in'`, `'return_out'`, or `'adjustment'`.
+  TextColumn get movementType => text()();
+
+  IntColumn get unitValuePaisa => integer().withDefault(const Constant(0))();
+  TextColumn get notes => text().nullable()();
+
+  DateTimeColumn get occurredAt => dateTime().clientDefault(DateTime.now)();
+  DateTimeColumn get createdAt => dateTime().clientDefault(DateTime.now)();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 // =============================================================================
 // PowerSync Schema (1-to-1 mirror of Drift tables)
 // =============================================================================
@@ -382,6 +519,70 @@ final ps.Schema powerSyncSchema = ps.Schema([
     ps.Column.text('payment_method'),
     ps.Column.text('description'),
     ps.Column.integer('entry_date'),
+    ps.Column.integer('created_at'),
+  ]),
+  ps.Table('invoices', [
+    ps.Column.text('invoice_number'),
+    ps.Column.text('invoice_mode'),
+    ps.Column.text('transaction_type'),
+    ps.Column.text('party_id'),
+    ps.Column.text('godown_id'),
+    ps.Column.integer('subtotal_paisa'),
+    ps.Column.integer('arhat_commission_bps'),
+    ps.Column.integer('arhat_commission_paisa'),
+    ps.Column.integer('mazdoori_paisa'),
+    ps.Column.integer('kiraya_paisa'),
+    ps.Column.integer('discount_paisa'),
+    ps.Column.integer('net_total_paisa'),
+    ps.Column.integer('paid_paisa'),
+    ps.Column.text('payment_method'),
+    ps.Column.text('status'),
+    ps.Column.text('notes'),
+    ps.Column.integer('invoice_date'),
+    ps.Column.integer('created_at'),
+    ps.Column.integer('updated_at'),
+  ]),
+  ps.Table('invoice_items', [
+    ps.Column.text('invoice_id'),
+    ps.Column.text('commodity_id'),
+    ps.Column.text('packing_id'),
+    ps.Column.text('godown_id'),
+    ps.Column.text('unit_mode'),
+    ps.Column.text('unit_label'),
+    ps.Column.integer('bori_count'),
+    ps.Column.integer('quantity_milli'),
+    ps.Column.integer('gross_weight_grams'),
+    ps.Column.integer('kaat_tare_grams'),
+    ps.Column.integer('net_weight_grams'),
+    ps.Column.integer('rate_paisa'),
+    ps.Column.integer('rate_unit_grams'),
+    ps.Column.integer('line_total_paisa'),
+    ps.Column.integer('created_at'),
+  ]),
+  ps.Table('khata_entries', [
+    ps.Column.text('party_id'),
+    ps.Column.text('invoice_id'),
+    ps.Column.text('voucher_id'),
+    ps.Column.text('entry_type'),
+    ps.Column.integer('debit_paisa'),
+    ps.Column.integer('credit_paisa'),
+    ps.Column.text('payment_method'),
+    ps.Column.text('description'),
+    ps.Column.integer('entry_date'),
+    ps.Column.integer('created_at'),
+  ]),
+  ps.Table('bardana_movements', [
+    ps.Column.text('party_id'),
+    ps.Column.text('godown_id'),
+    ps.Column.text('invoice_id'),
+    ps.Column.text('commodity_id'),
+    ps.Column.text('packing_id'),
+    ps.Column.text('bardana_type'),
+    ps.Column.integer('quantity_delta'),
+    ps.Column.text('movement_type'),
+    ps.Column.integer('unit_value_paisa'),
+    ps.Column.text('notes'),
+    ps.Column.integer('occurred_at'),
     ps.Column.integer('created_at'),
   ]),
 ]);
@@ -518,6 +719,10 @@ class ProductWithPackings {
     VoucherItems,
     StockMovements,
     LedgerEntries,
+    Invoices,
+    InvoiceItems,
+    KhataEntries,
+    BardanaMovements,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -536,7 +741,7 @@ class AppDatabase extends _$AppDatabase {
   final bool _managedByPowerSync;
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -549,6 +754,12 @@ class AppDatabase extends _$AppDatabase {
           if (!_managedByPowerSync) {
             if (from < 2) {
               await m.createTable(productPackings);
+            }
+            if (from < 3) {
+              await m.createTable(invoices);
+              await m.createTable(invoiceItems);
+              await m.createTable(khataEntries);
+              await m.createTable(bardanaMovements);
             }
           }
         },
@@ -623,13 +834,17 @@ class AppDatabase extends _$AppDatabase {
         COALESCE(SUM(l.credit_paisa), 0) AS total_credit_paisa,
         p.opening_balance_paisa + COALESCE(SUM(l.debit_paisa), 0) - COALESCE(SUM(l.credit_paisa), 0) AS current_balance_paisa
       FROM parties p
-      LEFT JOIN ledger_entries l ON l.party_id = p.id
+      LEFT JOIN (
+        SELECT party_id, debit_paisa, credit_paisa FROM ledger_entries
+        UNION ALL
+        SELECT party_id, debit_paisa, credit_paisa FROM khata_entries
+      ) l ON l.party_id = p.id
       $whereSql
       GROUP BY p.id
       ORDER BY p.name COLLATE NOCASE ASC
       ''',
       variables: variables,
-      readsFrom: {parties, ledgerEntries},
+      readsFrom: {parties, ledgerEntries, khataEntries},
     ).watch().map((rows) => rows.map(_mapPartyBalanceRow).toList());
   }
 
@@ -649,15 +864,54 @@ class AppDatabase extends _$AppDatabase {
         COALESCE(SUM(l.credit_paisa), 0) AS total_credit_paisa,
         p.opening_balance_paisa + COALESCE(SUM(l.debit_paisa), 0) - COALESCE(SUM(l.credit_paisa), 0) AS current_balance_paisa
       FROM parties p
-      LEFT JOIN ledger_entries l ON l.party_id = p.id
+      LEFT JOIN (
+        SELECT party_id, debit_paisa, credit_paisa FROM ledger_entries
+        UNION ALL
+        SELECT party_id, debit_paisa, credit_paisa FROM khata_entries
+      ) l ON l.party_id = p.id
       WHERE p.id = ?
       GROUP BY p.id
       ''',
       variables: [Variable.withString(partyId)],
-      readsFrom: {parties, ledgerEntries},
+      readsFrom: {parties, ledgerEntries, khataEntries},
     ).watchSingleOrNull().map(
           (row) => row == null ? null : _mapPartyBalanceRow(row),
         );
+  }
+
+  /// Watches chronological khata entries for a single party.
+  Stream<List<KhataEntry>> watchPartyKhataEntries(String partyId) {
+    return (select(khataEntries)
+          ..where((e) => e.partyId.equals(partyId))
+          ..orderBy([
+            (e) => OrderingTerm(expression: e.entryDate, mode: OrderingMode.desc),
+            (e) => OrderingTerm(expression: e.createdAt, mode: OrderingMode.desc),
+          ]))
+        .watch();
+  }
+
+  /// Watches recent POS [Invoices] ordered newest first.
+  Stream<List<Invoice>> watchInvoices({int limit = 50}) {
+    return (select(invoices)
+          ..orderBy([
+            (i) =>
+                OrderingTerm(expression: i.invoiceDate, mode: OrderingMode.desc),
+            (i) =>
+                OrderingTerm(expression: i.createdAt, mode: OrderingMode.desc),
+          ])
+          ..limit(limit))
+        .watch();
+  }
+
+  /// Watches Bardana (empty bag) movements for [partyId].
+  Stream<List<BardanaMovement>> watchPartyBardanaMovements(String partyId) {
+    return (select(bardanaMovements)
+          ..where((b) => b.partyId.equals(partyId))
+          ..orderBy([
+            (b) =>
+                OrderingTerm(expression: b.occurredAt, mode: OrderingMode.desc),
+          ]))
+        .watch();
   }
 
   /// Watches chronological khata entries for a single party.

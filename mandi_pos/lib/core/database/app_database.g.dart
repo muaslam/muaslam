@@ -5770,6 +5770,3503 @@ class LedgerEntriesCompanion extends UpdateCompanion<LedgerEntry> {
   }
 }
 
+class $InvoicesTable extends Invoices with TableInfo<$InvoicesTable, Invoice> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $InvoicesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: generateUuidV7,
+  );
+  static const VerificationMeta _invoiceNumberMeta = const VerificationMeta(
+    'invoiceNumber',
+  );
+  @override
+  late final GeneratedColumn<String> invoiceNumber = GeneratedColumn<String>(
+    'invoice_number',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _invoiceModeMeta = const VerificationMeta(
+    'invoiceMode',
+  );
+  @override
+  late final GeneratedColumn<String> invoiceMode = GeneratedColumn<String>(
+    'invoice_mode',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('wholesale'),
+  );
+  static const VerificationMeta _transactionTypeMeta = const VerificationMeta(
+    'transactionType',
+  );
+  @override
+  late final GeneratedColumn<String> transactionType = GeneratedColumn<String>(
+    'transaction_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('sale'),
+  );
+  static const VerificationMeta _partyIdMeta = const VerificationMeta(
+    'partyId',
+  );
+  @override
+  late final GeneratedColumn<String> partyId = GeneratedColumn<String>(
+    'party_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _godownIdMeta = const VerificationMeta(
+    'godownId',
+  );
+  @override
+  late final GeneratedColumn<String> godownId = GeneratedColumn<String>(
+    'godown_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _subtotalPaisaMeta = const VerificationMeta(
+    'subtotalPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> subtotalPaisa = GeneratedColumn<int>(
+    'subtotal_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _arhatCommissionBpsMeta =
+      const VerificationMeta('arhatCommissionBps');
+  @override
+  late final GeneratedColumn<int> arhatCommissionBps = GeneratedColumn<int>(
+    'arhat_commission_bps',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _arhatCommissionPaisaMeta =
+      const VerificationMeta('arhatCommissionPaisa');
+  @override
+  late final GeneratedColumn<int> arhatCommissionPaisa = GeneratedColumn<int>(
+    'arhat_commission_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _mazdooriPaisaMeta = const VerificationMeta(
+    'mazdooriPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> mazdooriPaisa = GeneratedColumn<int>(
+    'mazdoori_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _kirayaPaisaMeta = const VerificationMeta(
+    'kirayaPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> kirayaPaisa = GeneratedColumn<int>(
+    'kiraya_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _discountPaisaMeta = const VerificationMeta(
+    'discountPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> discountPaisa = GeneratedColumn<int>(
+    'discount_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _netTotalPaisaMeta = const VerificationMeta(
+    'netTotalPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> netTotalPaisa = GeneratedColumn<int>(
+    'net_total_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _paidPaisaMeta = const VerificationMeta(
+    'paidPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> paidPaisa = GeneratedColumn<int>(
+    'paid_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _paymentMethodMeta = const VerificationMeta(
+    'paymentMethod',
+  );
+  @override
+  late final GeneratedColumn<String> paymentMethod = GeneratedColumn<String>(
+    'payment_method',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('cash'),
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('posted'),
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _invoiceDateMeta = const VerificationMeta(
+    'invoiceDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> invoiceDate = GeneratedColumn<DateTime>(
+    'invoice_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: DateTime.now,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: DateTime.now,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: DateTime.now,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    invoiceNumber,
+    invoiceMode,
+    transactionType,
+    partyId,
+    godownId,
+    subtotalPaisa,
+    arhatCommissionBps,
+    arhatCommissionPaisa,
+    mazdooriPaisa,
+    kirayaPaisa,
+    discountPaisa,
+    netTotalPaisa,
+    paidPaisa,
+    paymentMethod,
+    status,
+    notes,
+    invoiceDate,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'invoices';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Invoice> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('invoice_number')) {
+      context.handle(
+        _invoiceNumberMeta,
+        invoiceNumber.isAcceptableOrUnknown(
+          data['invoice_number']!,
+          _invoiceNumberMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_invoiceNumberMeta);
+    }
+    if (data.containsKey('invoice_mode')) {
+      context.handle(
+        _invoiceModeMeta,
+        invoiceMode.isAcceptableOrUnknown(
+          data['invoice_mode']!,
+          _invoiceModeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('transaction_type')) {
+      context.handle(
+        _transactionTypeMeta,
+        transactionType.isAcceptableOrUnknown(
+          data['transaction_type']!,
+          _transactionTypeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('party_id')) {
+      context.handle(
+        _partyIdMeta,
+        partyId.isAcceptableOrUnknown(data['party_id']!, _partyIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_partyIdMeta);
+    }
+    if (data.containsKey('godown_id')) {
+      context.handle(
+        _godownIdMeta,
+        godownId.isAcceptableOrUnknown(data['godown_id']!, _godownIdMeta),
+      );
+    }
+    if (data.containsKey('subtotal_paisa')) {
+      context.handle(
+        _subtotalPaisaMeta,
+        subtotalPaisa.isAcceptableOrUnknown(
+          data['subtotal_paisa']!,
+          _subtotalPaisaMeta,
+        ),
+      );
+    }
+    if (data.containsKey('arhat_commission_bps')) {
+      context.handle(
+        _arhatCommissionBpsMeta,
+        arhatCommissionBps.isAcceptableOrUnknown(
+          data['arhat_commission_bps']!,
+          _arhatCommissionBpsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('arhat_commission_paisa')) {
+      context.handle(
+        _arhatCommissionPaisaMeta,
+        arhatCommissionPaisa.isAcceptableOrUnknown(
+          data['arhat_commission_paisa']!,
+          _arhatCommissionPaisaMeta,
+        ),
+      );
+    }
+    if (data.containsKey('mazdoori_paisa')) {
+      context.handle(
+        _mazdooriPaisaMeta,
+        mazdooriPaisa.isAcceptableOrUnknown(
+          data['mazdoori_paisa']!,
+          _mazdooriPaisaMeta,
+        ),
+      );
+    }
+    if (data.containsKey('kiraya_paisa')) {
+      context.handle(
+        _kirayaPaisaMeta,
+        kirayaPaisa.isAcceptableOrUnknown(
+          data['kiraya_paisa']!,
+          _kirayaPaisaMeta,
+        ),
+      );
+    }
+    if (data.containsKey('discount_paisa')) {
+      context.handle(
+        _discountPaisaMeta,
+        discountPaisa.isAcceptableOrUnknown(
+          data['discount_paisa']!,
+          _discountPaisaMeta,
+        ),
+      );
+    }
+    if (data.containsKey('net_total_paisa')) {
+      context.handle(
+        _netTotalPaisaMeta,
+        netTotalPaisa.isAcceptableOrUnknown(
+          data['net_total_paisa']!,
+          _netTotalPaisaMeta,
+        ),
+      );
+    }
+    if (data.containsKey('paid_paisa')) {
+      context.handle(
+        _paidPaisaMeta,
+        paidPaisa.isAcceptableOrUnknown(data['paid_paisa']!, _paidPaisaMeta),
+      );
+    }
+    if (data.containsKey('payment_method')) {
+      context.handle(
+        _paymentMethodMeta,
+        paymentMethod.isAcceptableOrUnknown(
+          data['payment_method']!,
+          _paymentMethodMeta,
+        ),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('invoice_date')) {
+      context.handle(
+        _invoiceDateMeta,
+        invoiceDate.isAcceptableOrUnknown(
+          data['invoice_date']!,
+          _invoiceDateMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Invoice map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Invoice(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      invoiceNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}invoice_number'],
+      )!,
+      invoiceMode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}invoice_mode'],
+      )!,
+      transactionType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}transaction_type'],
+      )!,
+      partyId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}party_id'],
+      )!,
+      godownId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}godown_id'],
+      ),
+      subtotalPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}subtotal_paisa'],
+      )!,
+      arhatCommissionBps: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}arhat_commission_bps'],
+      )!,
+      arhatCommissionPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}arhat_commission_paisa'],
+      )!,
+      mazdooriPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}mazdoori_paisa'],
+      )!,
+      kirayaPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}kiraya_paisa'],
+      )!,
+      discountPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}discount_paisa'],
+      )!,
+      netTotalPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}net_total_paisa'],
+      )!,
+      paidPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}paid_paisa'],
+      )!,
+      paymentMethod: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payment_method'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+      invoiceDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}invoice_date'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $InvoicesTable createAlias(String alias) {
+    return $InvoicesTable(attachedDatabase, alias);
+  }
+}
+
+class Invoice extends DataClass implements Insertable<Invoice> {
+  final String id;
+  final String invoiceNumber;
+
+  /// `'wholesale'` or `'retail'`.
+  final String invoiceMode;
+
+  /// `'sale'` or `'purchase'`.
+  final String transactionType;
+  final String partyId;
+  final String? godownId;
+  final int subtotalPaisa;
+  final int arhatCommissionBps;
+  final int arhatCommissionPaisa;
+  final int mazdooriPaisa;
+  final int kirayaPaisa;
+  final int discountPaisa;
+  final int netTotalPaisa;
+  final int paidPaisa;
+  final String paymentMethod;
+  final String status;
+  final String? notes;
+  final DateTime invoiceDate;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const Invoice({
+    required this.id,
+    required this.invoiceNumber,
+    required this.invoiceMode,
+    required this.transactionType,
+    required this.partyId,
+    this.godownId,
+    required this.subtotalPaisa,
+    required this.arhatCommissionBps,
+    required this.arhatCommissionPaisa,
+    required this.mazdooriPaisa,
+    required this.kirayaPaisa,
+    required this.discountPaisa,
+    required this.netTotalPaisa,
+    required this.paidPaisa,
+    required this.paymentMethod,
+    required this.status,
+    this.notes,
+    required this.invoiceDate,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['invoice_number'] = Variable<String>(invoiceNumber);
+    map['invoice_mode'] = Variable<String>(invoiceMode);
+    map['transaction_type'] = Variable<String>(transactionType);
+    map['party_id'] = Variable<String>(partyId);
+    if (!nullToAbsent || godownId != null) {
+      map['godown_id'] = Variable<String>(godownId);
+    }
+    map['subtotal_paisa'] = Variable<int>(subtotalPaisa);
+    map['arhat_commission_bps'] = Variable<int>(arhatCommissionBps);
+    map['arhat_commission_paisa'] = Variable<int>(arhatCommissionPaisa);
+    map['mazdoori_paisa'] = Variable<int>(mazdooriPaisa);
+    map['kiraya_paisa'] = Variable<int>(kirayaPaisa);
+    map['discount_paisa'] = Variable<int>(discountPaisa);
+    map['net_total_paisa'] = Variable<int>(netTotalPaisa);
+    map['paid_paisa'] = Variable<int>(paidPaisa);
+    map['payment_method'] = Variable<String>(paymentMethod);
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    map['invoice_date'] = Variable<DateTime>(invoiceDate);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  InvoicesCompanion toCompanion(bool nullToAbsent) {
+    return InvoicesCompanion(
+      id: Value(id),
+      invoiceNumber: Value(invoiceNumber),
+      invoiceMode: Value(invoiceMode),
+      transactionType: Value(transactionType),
+      partyId: Value(partyId),
+      godownId: godownId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(godownId),
+      subtotalPaisa: Value(subtotalPaisa),
+      arhatCommissionBps: Value(arhatCommissionBps),
+      arhatCommissionPaisa: Value(arhatCommissionPaisa),
+      mazdooriPaisa: Value(mazdooriPaisa),
+      kirayaPaisa: Value(kirayaPaisa),
+      discountPaisa: Value(discountPaisa),
+      netTotalPaisa: Value(netTotalPaisa),
+      paidPaisa: Value(paidPaisa),
+      paymentMethod: Value(paymentMethod),
+      status: Value(status),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+      invoiceDate: Value(invoiceDate),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory Invoice.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Invoice(
+      id: serializer.fromJson<String>(json['id']),
+      invoiceNumber: serializer.fromJson<String>(json['invoiceNumber']),
+      invoiceMode: serializer.fromJson<String>(json['invoiceMode']),
+      transactionType: serializer.fromJson<String>(json['transactionType']),
+      partyId: serializer.fromJson<String>(json['partyId']),
+      godownId: serializer.fromJson<String?>(json['godownId']),
+      subtotalPaisa: serializer.fromJson<int>(json['subtotalPaisa']),
+      arhatCommissionBps: serializer.fromJson<int>(json['arhatCommissionBps']),
+      arhatCommissionPaisa: serializer.fromJson<int>(
+        json['arhatCommissionPaisa'],
+      ),
+      mazdooriPaisa: serializer.fromJson<int>(json['mazdooriPaisa']),
+      kirayaPaisa: serializer.fromJson<int>(json['kirayaPaisa']),
+      discountPaisa: serializer.fromJson<int>(json['discountPaisa']),
+      netTotalPaisa: serializer.fromJson<int>(json['netTotalPaisa']),
+      paidPaisa: serializer.fromJson<int>(json['paidPaisa']),
+      paymentMethod: serializer.fromJson<String>(json['paymentMethod']),
+      status: serializer.fromJson<String>(json['status']),
+      notes: serializer.fromJson<String?>(json['notes']),
+      invoiceDate: serializer.fromJson<DateTime>(json['invoiceDate']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'invoiceNumber': serializer.toJson<String>(invoiceNumber),
+      'invoiceMode': serializer.toJson<String>(invoiceMode),
+      'transactionType': serializer.toJson<String>(transactionType),
+      'partyId': serializer.toJson<String>(partyId),
+      'godownId': serializer.toJson<String?>(godownId),
+      'subtotalPaisa': serializer.toJson<int>(subtotalPaisa),
+      'arhatCommissionBps': serializer.toJson<int>(arhatCommissionBps),
+      'arhatCommissionPaisa': serializer.toJson<int>(arhatCommissionPaisa),
+      'mazdooriPaisa': serializer.toJson<int>(mazdooriPaisa),
+      'kirayaPaisa': serializer.toJson<int>(kirayaPaisa),
+      'discountPaisa': serializer.toJson<int>(discountPaisa),
+      'netTotalPaisa': serializer.toJson<int>(netTotalPaisa),
+      'paidPaisa': serializer.toJson<int>(paidPaisa),
+      'paymentMethod': serializer.toJson<String>(paymentMethod),
+      'status': serializer.toJson<String>(status),
+      'notes': serializer.toJson<String?>(notes),
+      'invoiceDate': serializer.toJson<DateTime>(invoiceDate),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  Invoice copyWith({
+    String? id,
+    String? invoiceNumber,
+    String? invoiceMode,
+    String? transactionType,
+    String? partyId,
+    Value<String?> godownId = const Value.absent(),
+    int? subtotalPaisa,
+    int? arhatCommissionBps,
+    int? arhatCommissionPaisa,
+    int? mazdooriPaisa,
+    int? kirayaPaisa,
+    int? discountPaisa,
+    int? netTotalPaisa,
+    int? paidPaisa,
+    String? paymentMethod,
+    String? status,
+    Value<String?> notes = const Value.absent(),
+    DateTime? invoiceDate,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => Invoice(
+    id: id ?? this.id,
+    invoiceNumber: invoiceNumber ?? this.invoiceNumber,
+    invoiceMode: invoiceMode ?? this.invoiceMode,
+    transactionType: transactionType ?? this.transactionType,
+    partyId: partyId ?? this.partyId,
+    godownId: godownId.present ? godownId.value : this.godownId,
+    subtotalPaisa: subtotalPaisa ?? this.subtotalPaisa,
+    arhatCommissionBps: arhatCommissionBps ?? this.arhatCommissionBps,
+    arhatCommissionPaisa: arhatCommissionPaisa ?? this.arhatCommissionPaisa,
+    mazdooriPaisa: mazdooriPaisa ?? this.mazdooriPaisa,
+    kirayaPaisa: kirayaPaisa ?? this.kirayaPaisa,
+    discountPaisa: discountPaisa ?? this.discountPaisa,
+    netTotalPaisa: netTotalPaisa ?? this.netTotalPaisa,
+    paidPaisa: paidPaisa ?? this.paidPaisa,
+    paymentMethod: paymentMethod ?? this.paymentMethod,
+    status: status ?? this.status,
+    notes: notes.present ? notes.value : this.notes,
+    invoiceDate: invoiceDate ?? this.invoiceDate,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  Invoice copyWithCompanion(InvoicesCompanion data) {
+    return Invoice(
+      id: data.id.present ? data.id.value : this.id,
+      invoiceNumber: data.invoiceNumber.present
+          ? data.invoiceNumber.value
+          : this.invoiceNumber,
+      invoiceMode: data.invoiceMode.present
+          ? data.invoiceMode.value
+          : this.invoiceMode,
+      transactionType: data.transactionType.present
+          ? data.transactionType.value
+          : this.transactionType,
+      partyId: data.partyId.present ? data.partyId.value : this.partyId,
+      godownId: data.godownId.present ? data.godownId.value : this.godownId,
+      subtotalPaisa: data.subtotalPaisa.present
+          ? data.subtotalPaisa.value
+          : this.subtotalPaisa,
+      arhatCommissionBps: data.arhatCommissionBps.present
+          ? data.arhatCommissionBps.value
+          : this.arhatCommissionBps,
+      arhatCommissionPaisa: data.arhatCommissionPaisa.present
+          ? data.arhatCommissionPaisa.value
+          : this.arhatCommissionPaisa,
+      mazdooriPaisa: data.mazdooriPaisa.present
+          ? data.mazdooriPaisa.value
+          : this.mazdooriPaisa,
+      kirayaPaisa: data.kirayaPaisa.present
+          ? data.kirayaPaisa.value
+          : this.kirayaPaisa,
+      discountPaisa: data.discountPaisa.present
+          ? data.discountPaisa.value
+          : this.discountPaisa,
+      netTotalPaisa: data.netTotalPaisa.present
+          ? data.netTotalPaisa.value
+          : this.netTotalPaisa,
+      paidPaisa: data.paidPaisa.present ? data.paidPaisa.value : this.paidPaisa,
+      paymentMethod: data.paymentMethod.present
+          ? data.paymentMethod.value
+          : this.paymentMethod,
+      status: data.status.present ? data.status.value : this.status,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      invoiceDate: data.invoiceDate.present
+          ? data.invoiceDate.value
+          : this.invoiceDate,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Invoice(')
+          ..write('id: $id, ')
+          ..write('invoiceNumber: $invoiceNumber, ')
+          ..write('invoiceMode: $invoiceMode, ')
+          ..write('transactionType: $transactionType, ')
+          ..write('partyId: $partyId, ')
+          ..write('godownId: $godownId, ')
+          ..write('subtotalPaisa: $subtotalPaisa, ')
+          ..write('arhatCommissionBps: $arhatCommissionBps, ')
+          ..write('arhatCommissionPaisa: $arhatCommissionPaisa, ')
+          ..write('mazdooriPaisa: $mazdooriPaisa, ')
+          ..write('kirayaPaisa: $kirayaPaisa, ')
+          ..write('discountPaisa: $discountPaisa, ')
+          ..write('netTotalPaisa: $netTotalPaisa, ')
+          ..write('paidPaisa: $paidPaisa, ')
+          ..write('paymentMethod: $paymentMethod, ')
+          ..write('status: $status, ')
+          ..write('notes: $notes, ')
+          ..write('invoiceDate: $invoiceDate, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    invoiceNumber,
+    invoiceMode,
+    transactionType,
+    partyId,
+    godownId,
+    subtotalPaisa,
+    arhatCommissionBps,
+    arhatCommissionPaisa,
+    mazdooriPaisa,
+    kirayaPaisa,
+    discountPaisa,
+    netTotalPaisa,
+    paidPaisa,
+    paymentMethod,
+    status,
+    notes,
+    invoiceDate,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Invoice &&
+          other.id == this.id &&
+          other.invoiceNumber == this.invoiceNumber &&
+          other.invoiceMode == this.invoiceMode &&
+          other.transactionType == this.transactionType &&
+          other.partyId == this.partyId &&
+          other.godownId == this.godownId &&
+          other.subtotalPaisa == this.subtotalPaisa &&
+          other.arhatCommissionBps == this.arhatCommissionBps &&
+          other.arhatCommissionPaisa == this.arhatCommissionPaisa &&
+          other.mazdooriPaisa == this.mazdooriPaisa &&
+          other.kirayaPaisa == this.kirayaPaisa &&
+          other.discountPaisa == this.discountPaisa &&
+          other.netTotalPaisa == this.netTotalPaisa &&
+          other.paidPaisa == this.paidPaisa &&
+          other.paymentMethod == this.paymentMethod &&
+          other.status == this.status &&
+          other.notes == this.notes &&
+          other.invoiceDate == this.invoiceDate &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class InvoicesCompanion extends UpdateCompanion<Invoice> {
+  final Value<String> id;
+  final Value<String> invoiceNumber;
+  final Value<String> invoiceMode;
+  final Value<String> transactionType;
+  final Value<String> partyId;
+  final Value<String?> godownId;
+  final Value<int> subtotalPaisa;
+  final Value<int> arhatCommissionBps;
+  final Value<int> arhatCommissionPaisa;
+  final Value<int> mazdooriPaisa;
+  final Value<int> kirayaPaisa;
+  final Value<int> discountPaisa;
+  final Value<int> netTotalPaisa;
+  final Value<int> paidPaisa;
+  final Value<String> paymentMethod;
+  final Value<String> status;
+  final Value<String?> notes;
+  final Value<DateTime> invoiceDate;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const InvoicesCompanion({
+    this.id = const Value.absent(),
+    this.invoiceNumber = const Value.absent(),
+    this.invoiceMode = const Value.absent(),
+    this.transactionType = const Value.absent(),
+    this.partyId = const Value.absent(),
+    this.godownId = const Value.absent(),
+    this.subtotalPaisa = const Value.absent(),
+    this.arhatCommissionBps = const Value.absent(),
+    this.arhatCommissionPaisa = const Value.absent(),
+    this.mazdooriPaisa = const Value.absent(),
+    this.kirayaPaisa = const Value.absent(),
+    this.discountPaisa = const Value.absent(),
+    this.netTotalPaisa = const Value.absent(),
+    this.paidPaisa = const Value.absent(),
+    this.paymentMethod = const Value.absent(),
+    this.status = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.invoiceDate = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  InvoicesCompanion.insert({
+    this.id = const Value.absent(),
+    required String invoiceNumber,
+    this.invoiceMode = const Value.absent(),
+    this.transactionType = const Value.absent(),
+    required String partyId,
+    this.godownId = const Value.absent(),
+    this.subtotalPaisa = const Value.absent(),
+    this.arhatCommissionBps = const Value.absent(),
+    this.arhatCommissionPaisa = const Value.absent(),
+    this.mazdooriPaisa = const Value.absent(),
+    this.kirayaPaisa = const Value.absent(),
+    this.discountPaisa = const Value.absent(),
+    this.netTotalPaisa = const Value.absent(),
+    this.paidPaisa = const Value.absent(),
+    this.paymentMethod = const Value.absent(),
+    this.status = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.invoiceDate = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : invoiceNumber = Value(invoiceNumber),
+       partyId = Value(partyId);
+  static Insertable<Invoice> custom({
+    Expression<String>? id,
+    Expression<String>? invoiceNumber,
+    Expression<String>? invoiceMode,
+    Expression<String>? transactionType,
+    Expression<String>? partyId,
+    Expression<String>? godownId,
+    Expression<int>? subtotalPaisa,
+    Expression<int>? arhatCommissionBps,
+    Expression<int>? arhatCommissionPaisa,
+    Expression<int>? mazdooriPaisa,
+    Expression<int>? kirayaPaisa,
+    Expression<int>? discountPaisa,
+    Expression<int>? netTotalPaisa,
+    Expression<int>? paidPaisa,
+    Expression<String>? paymentMethod,
+    Expression<String>? status,
+    Expression<String>? notes,
+    Expression<DateTime>? invoiceDate,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (invoiceNumber != null) 'invoice_number': invoiceNumber,
+      if (invoiceMode != null) 'invoice_mode': invoiceMode,
+      if (transactionType != null) 'transaction_type': transactionType,
+      if (partyId != null) 'party_id': partyId,
+      if (godownId != null) 'godown_id': godownId,
+      if (subtotalPaisa != null) 'subtotal_paisa': subtotalPaisa,
+      if (arhatCommissionBps != null)
+        'arhat_commission_bps': arhatCommissionBps,
+      if (arhatCommissionPaisa != null)
+        'arhat_commission_paisa': arhatCommissionPaisa,
+      if (mazdooriPaisa != null) 'mazdoori_paisa': mazdooriPaisa,
+      if (kirayaPaisa != null) 'kiraya_paisa': kirayaPaisa,
+      if (discountPaisa != null) 'discount_paisa': discountPaisa,
+      if (netTotalPaisa != null) 'net_total_paisa': netTotalPaisa,
+      if (paidPaisa != null) 'paid_paisa': paidPaisa,
+      if (paymentMethod != null) 'payment_method': paymentMethod,
+      if (status != null) 'status': status,
+      if (notes != null) 'notes': notes,
+      if (invoiceDate != null) 'invoice_date': invoiceDate,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  InvoicesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? invoiceNumber,
+    Value<String>? invoiceMode,
+    Value<String>? transactionType,
+    Value<String>? partyId,
+    Value<String?>? godownId,
+    Value<int>? subtotalPaisa,
+    Value<int>? arhatCommissionBps,
+    Value<int>? arhatCommissionPaisa,
+    Value<int>? mazdooriPaisa,
+    Value<int>? kirayaPaisa,
+    Value<int>? discountPaisa,
+    Value<int>? netTotalPaisa,
+    Value<int>? paidPaisa,
+    Value<String>? paymentMethod,
+    Value<String>? status,
+    Value<String?>? notes,
+    Value<DateTime>? invoiceDate,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return InvoicesCompanion(
+      id: id ?? this.id,
+      invoiceNumber: invoiceNumber ?? this.invoiceNumber,
+      invoiceMode: invoiceMode ?? this.invoiceMode,
+      transactionType: transactionType ?? this.transactionType,
+      partyId: partyId ?? this.partyId,
+      godownId: godownId ?? this.godownId,
+      subtotalPaisa: subtotalPaisa ?? this.subtotalPaisa,
+      arhatCommissionBps: arhatCommissionBps ?? this.arhatCommissionBps,
+      arhatCommissionPaisa: arhatCommissionPaisa ?? this.arhatCommissionPaisa,
+      mazdooriPaisa: mazdooriPaisa ?? this.mazdooriPaisa,
+      kirayaPaisa: kirayaPaisa ?? this.kirayaPaisa,
+      discountPaisa: discountPaisa ?? this.discountPaisa,
+      netTotalPaisa: netTotalPaisa ?? this.netTotalPaisa,
+      paidPaisa: paidPaisa ?? this.paidPaisa,
+      paymentMethod: paymentMethod ?? this.paymentMethod,
+      status: status ?? this.status,
+      notes: notes ?? this.notes,
+      invoiceDate: invoiceDate ?? this.invoiceDate,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (invoiceNumber.present) {
+      map['invoice_number'] = Variable<String>(invoiceNumber.value);
+    }
+    if (invoiceMode.present) {
+      map['invoice_mode'] = Variable<String>(invoiceMode.value);
+    }
+    if (transactionType.present) {
+      map['transaction_type'] = Variable<String>(transactionType.value);
+    }
+    if (partyId.present) {
+      map['party_id'] = Variable<String>(partyId.value);
+    }
+    if (godownId.present) {
+      map['godown_id'] = Variable<String>(godownId.value);
+    }
+    if (subtotalPaisa.present) {
+      map['subtotal_paisa'] = Variable<int>(subtotalPaisa.value);
+    }
+    if (arhatCommissionBps.present) {
+      map['arhat_commission_bps'] = Variable<int>(arhatCommissionBps.value);
+    }
+    if (arhatCommissionPaisa.present) {
+      map['arhat_commission_paisa'] = Variable<int>(arhatCommissionPaisa.value);
+    }
+    if (mazdooriPaisa.present) {
+      map['mazdoori_paisa'] = Variable<int>(mazdooriPaisa.value);
+    }
+    if (kirayaPaisa.present) {
+      map['kiraya_paisa'] = Variable<int>(kirayaPaisa.value);
+    }
+    if (discountPaisa.present) {
+      map['discount_paisa'] = Variable<int>(discountPaisa.value);
+    }
+    if (netTotalPaisa.present) {
+      map['net_total_paisa'] = Variable<int>(netTotalPaisa.value);
+    }
+    if (paidPaisa.present) {
+      map['paid_paisa'] = Variable<int>(paidPaisa.value);
+    }
+    if (paymentMethod.present) {
+      map['payment_method'] = Variable<String>(paymentMethod.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (invoiceDate.present) {
+      map['invoice_date'] = Variable<DateTime>(invoiceDate.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('InvoicesCompanion(')
+          ..write('id: $id, ')
+          ..write('invoiceNumber: $invoiceNumber, ')
+          ..write('invoiceMode: $invoiceMode, ')
+          ..write('transactionType: $transactionType, ')
+          ..write('partyId: $partyId, ')
+          ..write('godownId: $godownId, ')
+          ..write('subtotalPaisa: $subtotalPaisa, ')
+          ..write('arhatCommissionBps: $arhatCommissionBps, ')
+          ..write('arhatCommissionPaisa: $arhatCommissionPaisa, ')
+          ..write('mazdooriPaisa: $mazdooriPaisa, ')
+          ..write('kirayaPaisa: $kirayaPaisa, ')
+          ..write('discountPaisa: $discountPaisa, ')
+          ..write('netTotalPaisa: $netTotalPaisa, ')
+          ..write('paidPaisa: $paidPaisa, ')
+          ..write('paymentMethod: $paymentMethod, ')
+          ..write('status: $status, ')
+          ..write('notes: $notes, ')
+          ..write('invoiceDate: $invoiceDate, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $InvoiceItemsTable extends InvoiceItems
+    with TableInfo<$InvoiceItemsTable, InvoiceItem> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $InvoiceItemsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: generateUuidV7,
+  );
+  static const VerificationMeta _invoiceIdMeta = const VerificationMeta(
+    'invoiceId',
+  );
+  @override
+  late final GeneratedColumn<String> invoiceId = GeneratedColumn<String>(
+    'invoice_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _commodityIdMeta = const VerificationMeta(
+    'commodityId',
+  );
+  @override
+  late final GeneratedColumn<String> commodityId = GeneratedColumn<String>(
+    'commodity_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _packingIdMeta = const VerificationMeta(
+    'packingId',
+  );
+  @override
+  late final GeneratedColumn<String> packingId = GeneratedColumn<String>(
+    'packing_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _godownIdMeta = const VerificationMeta(
+    'godownId',
+  );
+  @override
+  late final GeneratedColumn<String> godownId = GeneratedColumn<String>(
+    'godown_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _unitModeMeta = const VerificationMeta(
+    'unitMode',
+  );
+  @override
+  late final GeneratedColumn<String> unitMode = GeneratedColumn<String>(
+    'unit_mode',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('wholesale'),
+  );
+  static const VerificationMeta _unitLabelMeta = const VerificationMeta(
+    'unitLabel',
+  );
+  @override
+  late final GeneratedColumn<String> unitLabel = GeneratedColumn<String>(
+    'unit_label',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _boriCountMeta = const VerificationMeta(
+    'boriCount',
+  );
+  @override
+  late final GeneratedColumn<int> boriCount = GeneratedColumn<int>(
+    'bori_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _quantityMilliMeta = const VerificationMeta(
+    'quantityMilli',
+  );
+  @override
+  late final GeneratedColumn<int> quantityMilli = GeneratedColumn<int>(
+    'quantity_milli',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _grossWeightGramsMeta = const VerificationMeta(
+    'grossWeightGrams',
+  );
+  @override
+  late final GeneratedColumn<int> grossWeightGrams = GeneratedColumn<int>(
+    'gross_weight_grams',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kaatTareGramsMeta = const VerificationMeta(
+    'kaatTareGrams',
+  );
+  @override
+  late final GeneratedColumn<int> kaatTareGrams = GeneratedColumn<int>(
+    'kaat_tare_grams',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _netWeightGramsMeta = const VerificationMeta(
+    'netWeightGrams',
+  );
+  @override
+  late final GeneratedColumn<int> netWeightGrams = GeneratedColumn<int>(
+    'net_weight_grams',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _ratePaisaMeta = const VerificationMeta(
+    'ratePaisa',
+  );
+  @override
+  late final GeneratedColumn<int> ratePaisa = GeneratedColumn<int>(
+    'rate_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _rateUnitGramsMeta = const VerificationMeta(
+    'rateUnitGrams',
+  );
+  @override
+  late final GeneratedColumn<int> rateUnitGrams = GeneratedColumn<int>(
+    'rate_unit_grams',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(MandiMath.defaultGramsPerMun),
+  );
+  static const VerificationMeta _lineTotalPaisaMeta = const VerificationMeta(
+    'lineTotalPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> lineTotalPaisa = GeneratedColumn<int>(
+    'line_total_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: DateTime.now,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    invoiceId,
+    commodityId,
+    packingId,
+    godownId,
+    unitMode,
+    unitLabel,
+    boriCount,
+    quantityMilli,
+    grossWeightGrams,
+    kaatTareGrams,
+    netWeightGrams,
+    ratePaisa,
+    rateUnitGrams,
+    lineTotalPaisa,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'invoice_items';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<InvoiceItem> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('invoice_id')) {
+      context.handle(
+        _invoiceIdMeta,
+        invoiceId.isAcceptableOrUnknown(data['invoice_id']!, _invoiceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_invoiceIdMeta);
+    }
+    if (data.containsKey('commodity_id')) {
+      context.handle(
+        _commodityIdMeta,
+        commodityId.isAcceptableOrUnknown(
+          data['commodity_id']!,
+          _commodityIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_commodityIdMeta);
+    }
+    if (data.containsKey('packing_id')) {
+      context.handle(
+        _packingIdMeta,
+        packingId.isAcceptableOrUnknown(data['packing_id']!, _packingIdMeta),
+      );
+    }
+    if (data.containsKey('godown_id')) {
+      context.handle(
+        _godownIdMeta,
+        godownId.isAcceptableOrUnknown(data['godown_id']!, _godownIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_godownIdMeta);
+    }
+    if (data.containsKey('unit_mode')) {
+      context.handle(
+        _unitModeMeta,
+        unitMode.isAcceptableOrUnknown(data['unit_mode']!, _unitModeMeta),
+      );
+    }
+    if (data.containsKey('unit_label')) {
+      context.handle(
+        _unitLabelMeta,
+        unitLabel.isAcceptableOrUnknown(data['unit_label']!, _unitLabelMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_unitLabelMeta);
+    }
+    if (data.containsKey('bori_count')) {
+      context.handle(
+        _boriCountMeta,
+        boriCount.isAcceptableOrUnknown(data['bori_count']!, _boriCountMeta),
+      );
+    }
+    if (data.containsKey('quantity_milli')) {
+      context.handle(
+        _quantityMilliMeta,
+        quantityMilli.isAcceptableOrUnknown(
+          data['quantity_milli']!,
+          _quantityMilliMeta,
+        ),
+      );
+    }
+    if (data.containsKey('gross_weight_grams')) {
+      context.handle(
+        _grossWeightGramsMeta,
+        grossWeightGrams.isAcceptableOrUnknown(
+          data['gross_weight_grams']!,
+          _grossWeightGramsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_grossWeightGramsMeta);
+    }
+    if (data.containsKey('kaat_tare_grams')) {
+      context.handle(
+        _kaatTareGramsMeta,
+        kaatTareGrams.isAcceptableOrUnknown(
+          data['kaat_tare_grams']!,
+          _kaatTareGramsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('net_weight_grams')) {
+      context.handle(
+        _netWeightGramsMeta,
+        netWeightGrams.isAcceptableOrUnknown(
+          data['net_weight_grams']!,
+          _netWeightGramsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_netWeightGramsMeta);
+    }
+    if (data.containsKey('rate_paisa')) {
+      context.handle(
+        _ratePaisaMeta,
+        ratePaisa.isAcceptableOrUnknown(data['rate_paisa']!, _ratePaisaMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ratePaisaMeta);
+    }
+    if (data.containsKey('rate_unit_grams')) {
+      context.handle(
+        _rateUnitGramsMeta,
+        rateUnitGrams.isAcceptableOrUnknown(
+          data['rate_unit_grams']!,
+          _rateUnitGramsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('line_total_paisa')) {
+      context.handle(
+        _lineTotalPaisaMeta,
+        lineTotalPaisa.isAcceptableOrUnknown(
+          data['line_total_paisa']!,
+          _lineTotalPaisaMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_lineTotalPaisaMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  InvoiceItem map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return InvoiceItem(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      invoiceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}invoice_id'],
+      )!,
+      commodityId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}commodity_id'],
+      )!,
+      packingId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}packing_id'],
+      ),
+      godownId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}godown_id'],
+      )!,
+      unitMode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}unit_mode'],
+      )!,
+      unitLabel: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}unit_label'],
+      )!,
+      boriCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}bori_count'],
+      )!,
+      quantityMilli: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}quantity_milli'],
+      )!,
+      grossWeightGrams: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}gross_weight_grams'],
+      )!,
+      kaatTareGrams: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}kaat_tare_grams'],
+      )!,
+      netWeightGrams: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}net_weight_grams'],
+      )!,
+      ratePaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}rate_paisa'],
+      )!,
+      rateUnitGrams: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}rate_unit_grams'],
+      )!,
+      lineTotalPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}line_total_paisa'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $InvoiceItemsTable createAlias(String alias) {
+    return $InvoiceItemsTable(attachedDatabase, alias);
+  }
+}
+
+class InvoiceItem extends DataClass implements Insertable<InvoiceItem> {
+  final String id;
+  final String invoiceId;
+  final String commodityId;
+  final String? packingId;
+  final String godownId;
+
+  /// `'wholesale'` or `'retail'`.
+  final String unitMode;
+  final String unitLabel;
+
+  /// Whole bori/bag count (wholesale) or integer packet count (retail).
+  final int boriCount;
+
+  /// Quantity in thousandths of a unit (e.g. `2500` = `2.5` units in retail).
+  final int quantityMilli;
+  final int grossWeightGrams;
+  final int kaatTareGrams;
+  final int netWeightGrams;
+
+  /// Rate in integer paisa per [rateUnitGrams] (e.g. per 40kg Mun or per packing).
+  final int ratePaisa;
+  final int rateUnitGrams;
+  final int lineTotalPaisa;
+  final DateTime createdAt;
+  const InvoiceItem({
+    required this.id,
+    required this.invoiceId,
+    required this.commodityId,
+    this.packingId,
+    required this.godownId,
+    required this.unitMode,
+    required this.unitLabel,
+    required this.boriCount,
+    required this.quantityMilli,
+    required this.grossWeightGrams,
+    required this.kaatTareGrams,
+    required this.netWeightGrams,
+    required this.ratePaisa,
+    required this.rateUnitGrams,
+    required this.lineTotalPaisa,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['invoice_id'] = Variable<String>(invoiceId);
+    map['commodity_id'] = Variable<String>(commodityId);
+    if (!nullToAbsent || packingId != null) {
+      map['packing_id'] = Variable<String>(packingId);
+    }
+    map['godown_id'] = Variable<String>(godownId);
+    map['unit_mode'] = Variable<String>(unitMode);
+    map['unit_label'] = Variable<String>(unitLabel);
+    map['bori_count'] = Variable<int>(boriCount);
+    map['quantity_milli'] = Variable<int>(quantityMilli);
+    map['gross_weight_grams'] = Variable<int>(grossWeightGrams);
+    map['kaat_tare_grams'] = Variable<int>(kaatTareGrams);
+    map['net_weight_grams'] = Variable<int>(netWeightGrams);
+    map['rate_paisa'] = Variable<int>(ratePaisa);
+    map['rate_unit_grams'] = Variable<int>(rateUnitGrams);
+    map['line_total_paisa'] = Variable<int>(lineTotalPaisa);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  InvoiceItemsCompanion toCompanion(bool nullToAbsent) {
+    return InvoiceItemsCompanion(
+      id: Value(id),
+      invoiceId: Value(invoiceId),
+      commodityId: Value(commodityId),
+      packingId: packingId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(packingId),
+      godownId: Value(godownId),
+      unitMode: Value(unitMode),
+      unitLabel: Value(unitLabel),
+      boriCount: Value(boriCount),
+      quantityMilli: Value(quantityMilli),
+      grossWeightGrams: Value(grossWeightGrams),
+      kaatTareGrams: Value(kaatTareGrams),
+      netWeightGrams: Value(netWeightGrams),
+      ratePaisa: Value(ratePaisa),
+      rateUnitGrams: Value(rateUnitGrams),
+      lineTotalPaisa: Value(lineTotalPaisa),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory InvoiceItem.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return InvoiceItem(
+      id: serializer.fromJson<String>(json['id']),
+      invoiceId: serializer.fromJson<String>(json['invoiceId']),
+      commodityId: serializer.fromJson<String>(json['commodityId']),
+      packingId: serializer.fromJson<String?>(json['packingId']),
+      godownId: serializer.fromJson<String>(json['godownId']),
+      unitMode: serializer.fromJson<String>(json['unitMode']),
+      unitLabel: serializer.fromJson<String>(json['unitLabel']),
+      boriCount: serializer.fromJson<int>(json['boriCount']),
+      quantityMilli: serializer.fromJson<int>(json['quantityMilli']),
+      grossWeightGrams: serializer.fromJson<int>(json['grossWeightGrams']),
+      kaatTareGrams: serializer.fromJson<int>(json['kaatTareGrams']),
+      netWeightGrams: serializer.fromJson<int>(json['netWeightGrams']),
+      ratePaisa: serializer.fromJson<int>(json['ratePaisa']),
+      rateUnitGrams: serializer.fromJson<int>(json['rateUnitGrams']),
+      lineTotalPaisa: serializer.fromJson<int>(json['lineTotalPaisa']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'invoiceId': serializer.toJson<String>(invoiceId),
+      'commodityId': serializer.toJson<String>(commodityId),
+      'packingId': serializer.toJson<String?>(packingId),
+      'godownId': serializer.toJson<String>(godownId),
+      'unitMode': serializer.toJson<String>(unitMode),
+      'unitLabel': serializer.toJson<String>(unitLabel),
+      'boriCount': serializer.toJson<int>(boriCount),
+      'quantityMilli': serializer.toJson<int>(quantityMilli),
+      'grossWeightGrams': serializer.toJson<int>(grossWeightGrams),
+      'kaatTareGrams': serializer.toJson<int>(kaatTareGrams),
+      'netWeightGrams': serializer.toJson<int>(netWeightGrams),
+      'ratePaisa': serializer.toJson<int>(ratePaisa),
+      'rateUnitGrams': serializer.toJson<int>(rateUnitGrams),
+      'lineTotalPaisa': serializer.toJson<int>(lineTotalPaisa),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  InvoiceItem copyWith({
+    String? id,
+    String? invoiceId,
+    String? commodityId,
+    Value<String?> packingId = const Value.absent(),
+    String? godownId,
+    String? unitMode,
+    String? unitLabel,
+    int? boriCount,
+    int? quantityMilli,
+    int? grossWeightGrams,
+    int? kaatTareGrams,
+    int? netWeightGrams,
+    int? ratePaisa,
+    int? rateUnitGrams,
+    int? lineTotalPaisa,
+    DateTime? createdAt,
+  }) => InvoiceItem(
+    id: id ?? this.id,
+    invoiceId: invoiceId ?? this.invoiceId,
+    commodityId: commodityId ?? this.commodityId,
+    packingId: packingId.present ? packingId.value : this.packingId,
+    godownId: godownId ?? this.godownId,
+    unitMode: unitMode ?? this.unitMode,
+    unitLabel: unitLabel ?? this.unitLabel,
+    boriCount: boriCount ?? this.boriCount,
+    quantityMilli: quantityMilli ?? this.quantityMilli,
+    grossWeightGrams: grossWeightGrams ?? this.grossWeightGrams,
+    kaatTareGrams: kaatTareGrams ?? this.kaatTareGrams,
+    netWeightGrams: netWeightGrams ?? this.netWeightGrams,
+    ratePaisa: ratePaisa ?? this.ratePaisa,
+    rateUnitGrams: rateUnitGrams ?? this.rateUnitGrams,
+    lineTotalPaisa: lineTotalPaisa ?? this.lineTotalPaisa,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  InvoiceItem copyWithCompanion(InvoiceItemsCompanion data) {
+    return InvoiceItem(
+      id: data.id.present ? data.id.value : this.id,
+      invoiceId: data.invoiceId.present ? data.invoiceId.value : this.invoiceId,
+      commodityId: data.commodityId.present
+          ? data.commodityId.value
+          : this.commodityId,
+      packingId: data.packingId.present ? data.packingId.value : this.packingId,
+      godownId: data.godownId.present ? data.godownId.value : this.godownId,
+      unitMode: data.unitMode.present ? data.unitMode.value : this.unitMode,
+      unitLabel: data.unitLabel.present ? data.unitLabel.value : this.unitLabel,
+      boriCount: data.boriCount.present ? data.boriCount.value : this.boriCount,
+      quantityMilli: data.quantityMilli.present
+          ? data.quantityMilli.value
+          : this.quantityMilli,
+      grossWeightGrams: data.grossWeightGrams.present
+          ? data.grossWeightGrams.value
+          : this.grossWeightGrams,
+      kaatTareGrams: data.kaatTareGrams.present
+          ? data.kaatTareGrams.value
+          : this.kaatTareGrams,
+      netWeightGrams: data.netWeightGrams.present
+          ? data.netWeightGrams.value
+          : this.netWeightGrams,
+      ratePaisa: data.ratePaisa.present ? data.ratePaisa.value : this.ratePaisa,
+      rateUnitGrams: data.rateUnitGrams.present
+          ? data.rateUnitGrams.value
+          : this.rateUnitGrams,
+      lineTotalPaisa: data.lineTotalPaisa.present
+          ? data.lineTotalPaisa.value
+          : this.lineTotalPaisa,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('InvoiceItem(')
+          ..write('id: $id, ')
+          ..write('invoiceId: $invoiceId, ')
+          ..write('commodityId: $commodityId, ')
+          ..write('packingId: $packingId, ')
+          ..write('godownId: $godownId, ')
+          ..write('unitMode: $unitMode, ')
+          ..write('unitLabel: $unitLabel, ')
+          ..write('boriCount: $boriCount, ')
+          ..write('quantityMilli: $quantityMilli, ')
+          ..write('grossWeightGrams: $grossWeightGrams, ')
+          ..write('kaatTareGrams: $kaatTareGrams, ')
+          ..write('netWeightGrams: $netWeightGrams, ')
+          ..write('ratePaisa: $ratePaisa, ')
+          ..write('rateUnitGrams: $rateUnitGrams, ')
+          ..write('lineTotalPaisa: $lineTotalPaisa, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    invoiceId,
+    commodityId,
+    packingId,
+    godownId,
+    unitMode,
+    unitLabel,
+    boriCount,
+    quantityMilli,
+    grossWeightGrams,
+    kaatTareGrams,
+    netWeightGrams,
+    ratePaisa,
+    rateUnitGrams,
+    lineTotalPaisa,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is InvoiceItem &&
+          other.id == this.id &&
+          other.invoiceId == this.invoiceId &&
+          other.commodityId == this.commodityId &&
+          other.packingId == this.packingId &&
+          other.godownId == this.godownId &&
+          other.unitMode == this.unitMode &&
+          other.unitLabel == this.unitLabel &&
+          other.boriCount == this.boriCount &&
+          other.quantityMilli == this.quantityMilli &&
+          other.grossWeightGrams == this.grossWeightGrams &&
+          other.kaatTareGrams == this.kaatTareGrams &&
+          other.netWeightGrams == this.netWeightGrams &&
+          other.ratePaisa == this.ratePaisa &&
+          other.rateUnitGrams == this.rateUnitGrams &&
+          other.lineTotalPaisa == this.lineTotalPaisa &&
+          other.createdAt == this.createdAt);
+}
+
+class InvoiceItemsCompanion extends UpdateCompanion<InvoiceItem> {
+  final Value<String> id;
+  final Value<String> invoiceId;
+  final Value<String> commodityId;
+  final Value<String?> packingId;
+  final Value<String> godownId;
+  final Value<String> unitMode;
+  final Value<String> unitLabel;
+  final Value<int> boriCount;
+  final Value<int> quantityMilli;
+  final Value<int> grossWeightGrams;
+  final Value<int> kaatTareGrams;
+  final Value<int> netWeightGrams;
+  final Value<int> ratePaisa;
+  final Value<int> rateUnitGrams;
+  final Value<int> lineTotalPaisa;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const InvoiceItemsCompanion({
+    this.id = const Value.absent(),
+    this.invoiceId = const Value.absent(),
+    this.commodityId = const Value.absent(),
+    this.packingId = const Value.absent(),
+    this.godownId = const Value.absent(),
+    this.unitMode = const Value.absent(),
+    this.unitLabel = const Value.absent(),
+    this.boriCount = const Value.absent(),
+    this.quantityMilli = const Value.absent(),
+    this.grossWeightGrams = const Value.absent(),
+    this.kaatTareGrams = const Value.absent(),
+    this.netWeightGrams = const Value.absent(),
+    this.ratePaisa = const Value.absent(),
+    this.rateUnitGrams = const Value.absent(),
+    this.lineTotalPaisa = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  InvoiceItemsCompanion.insert({
+    this.id = const Value.absent(),
+    required String invoiceId,
+    required String commodityId,
+    this.packingId = const Value.absent(),
+    required String godownId,
+    this.unitMode = const Value.absent(),
+    required String unitLabel,
+    this.boriCount = const Value.absent(),
+    this.quantityMilli = const Value.absent(),
+    required int grossWeightGrams,
+    this.kaatTareGrams = const Value.absent(),
+    required int netWeightGrams,
+    required int ratePaisa,
+    this.rateUnitGrams = const Value.absent(),
+    required int lineTotalPaisa,
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : invoiceId = Value(invoiceId),
+       commodityId = Value(commodityId),
+       godownId = Value(godownId),
+       unitLabel = Value(unitLabel),
+       grossWeightGrams = Value(grossWeightGrams),
+       netWeightGrams = Value(netWeightGrams),
+       ratePaisa = Value(ratePaisa),
+       lineTotalPaisa = Value(lineTotalPaisa);
+  static Insertable<InvoiceItem> custom({
+    Expression<String>? id,
+    Expression<String>? invoiceId,
+    Expression<String>? commodityId,
+    Expression<String>? packingId,
+    Expression<String>? godownId,
+    Expression<String>? unitMode,
+    Expression<String>? unitLabel,
+    Expression<int>? boriCount,
+    Expression<int>? quantityMilli,
+    Expression<int>? grossWeightGrams,
+    Expression<int>? kaatTareGrams,
+    Expression<int>? netWeightGrams,
+    Expression<int>? ratePaisa,
+    Expression<int>? rateUnitGrams,
+    Expression<int>? lineTotalPaisa,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (invoiceId != null) 'invoice_id': invoiceId,
+      if (commodityId != null) 'commodity_id': commodityId,
+      if (packingId != null) 'packing_id': packingId,
+      if (godownId != null) 'godown_id': godownId,
+      if (unitMode != null) 'unit_mode': unitMode,
+      if (unitLabel != null) 'unit_label': unitLabel,
+      if (boriCount != null) 'bori_count': boriCount,
+      if (quantityMilli != null) 'quantity_milli': quantityMilli,
+      if (grossWeightGrams != null) 'gross_weight_grams': grossWeightGrams,
+      if (kaatTareGrams != null) 'kaat_tare_grams': kaatTareGrams,
+      if (netWeightGrams != null) 'net_weight_grams': netWeightGrams,
+      if (ratePaisa != null) 'rate_paisa': ratePaisa,
+      if (rateUnitGrams != null) 'rate_unit_grams': rateUnitGrams,
+      if (lineTotalPaisa != null) 'line_total_paisa': lineTotalPaisa,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  InvoiceItemsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? invoiceId,
+    Value<String>? commodityId,
+    Value<String?>? packingId,
+    Value<String>? godownId,
+    Value<String>? unitMode,
+    Value<String>? unitLabel,
+    Value<int>? boriCount,
+    Value<int>? quantityMilli,
+    Value<int>? grossWeightGrams,
+    Value<int>? kaatTareGrams,
+    Value<int>? netWeightGrams,
+    Value<int>? ratePaisa,
+    Value<int>? rateUnitGrams,
+    Value<int>? lineTotalPaisa,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return InvoiceItemsCompanion(
+      id: id ?? this.id,
+      invoiceId: invoiceId ?? this.invoiceId,
+      commodityId: commodityId ?? this.commodityId,
+      packingId: packingId ?? this.packingId,
+      godownId: godownId ?? this.godownId,
+      unitMode: unitMode ?? this.unitMode,
+      unitLabel: unitLabel ?? this.unitLabel,
+      boriCount: boriCount ?? this.boriCount,
+      quantityMilli: quantityMilli ?? this.quantityMilli,
+      grossWeightGrams: grossWeightGrams ?? this.grossWeightGrams,
+      kaatTareGrams: kaatTareGrams ?? this.kaatTareGrams,
+      netWeightGrams: netWeightGrams ?? this.netWeightGrams,
+      ratePaisa: ratePaisa ?? this.ratePaisa,
+      rateUnitGrams: rateUnitGrams ?? this.rateUnitGrams,
+      lineTotalPaisa: lineTotalPaisa ?? this.lineTotalPaisa,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (invoiceId.present) {
+      map['invoice_id'] = Variable<String>(invoiceId.value);
+    }
+    if (commodityId.present) {
+      map['commodity_id'] = Variable<String>(commodityId.value);
+    }
+    if (packingId.present) {
+      map['packing_id'] = Variable<String>(packingId.value);
+    }
+    if (godownId.present) {
+      map['godown_id'] = Variable<String>(godownId.value);
+    }
+    if (unitMode.present) {
+      map['unit_mode'] = Variable<String>(unitMode.value);
+    }
+    if (unitLabel.present) {
+      map['unit_label'] = Variable<String>(unitLabel.value);
+    }
+    if (boriCount.present) {
+      map['bori_count'] = Variable<int>(boriCount.value);
+    }
+    if (quantityMilli.present) {
+      map['quantity_milli'] = Variable<int>(quantityMilli.value);
+    }
+    if (grossWeightGrams.present) {
+      map['gross_weight_grams'] = Variable<int>(grossWeightGrams.value);
+    }
+    if (kaatTareGrams.present) {
+      map['kaat_tare_grams'] = Variable<int>(kaatTareGrams.value);
+    }
+    if (netWeightGrams.present) {
+      map['net_weight_grams'] = Variable<int>(netWeightGrams.value);
+    }
+    if (ratePaisa.present) {
+      map['rate_paisa'] = Variable<int>(ratePaisa.value);
+    }
+    if (rateUnitGrams.present) {
+      map['rate_unit_grams'] = Variable<int>(rateUnitGrams.value);
+    }
+    if (lineTotalPaisa.present) {
+      map['line_total_paisa'] = Variable<int>(lineTotalPaisa.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('InvoiceItemsCompanion(')
+          ..write('id: $id, ')
+          ..write('invoiceId: $invoiceId, ')
+          ..write('commodityId: $commodityId, ')
+          ..write('packingId: $packingId, ')
+          ..write('godownId: $godownId, ')
+          ..write('unitMode: $unitMode, ')
+          ..write('unitLabel: $unitLabel, ')
+          ..write('boriCount: $boriCount, ')
+          ..write('quantityMilli: $quantityMilli, ')
+          ..write('grossWeightGrams: $grossWeightGrams, ')
+          ..write('kaatTareGrams: $kaatTareGrams, ')
+          ..write('netWeightGrams: $netWeightGrams, ')
+          ..write('ratePaisa: $ratePaisa, ')
+          ..write('rateUnitGrams: $rateUnitGrams, ')
+          ..write('lineTotalPaisa: $lineTotalPaisa, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $KhataEntriesTable extends KhataEntries
+    with TableInfo<$KhataEntriesTable, KhataEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $KhataEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: generateUuidV7,
+  );
+  static const VerificationMeta _partyIdMeta = const VerificationMeta(
+    'partyId',
+  );
+  @override
+  late final GeneratedColumn<String> partyId = GeneratedColumn<String>(
+    'party_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _invoiceIdMeta = const VerificationMeta(
+    'invoiceId',
+  );
+  @override
+  late final GeneratedColumn<String> invoiceId = GeneratedColumn<String>(
+    'invoice_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _voucherIdMeta = const VerificationMeta(
+    'voucherId',
+  );
+  @override
+  late final GeneratedColumn<String> voucherId = GeneratedColumn<String>(
+    'voucher_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _entryTypeMeta = const VerificationMeta(
+    'entryType',
+  );
+  @override
+  late final GeneratedColumn<String> entryType = GeneratedColumn<String>(
+    'entry_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _debitPaisaMeta = const VerificationMeta(
+    'debitPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> debitPaisa = GeneratedColumn<int>(
+    'debit_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _creditPaisaMeta = const VerificationMeta(
+    'creditPaisa',
+  );
+  @override
+  late final GeneratedColumn<int> creditPaisa = GeneratedColumn<int>(
+    'credit_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _paymentMethodMeta = const VerificationMeta(
+    'paymentMethod',
+  );
+  @override
+  late final GeneratedColumn<String> paymentMethod = GeneratedColumn<String>(
+    'payment_method',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _descriptionMeta = const VerificationMeta(
+    'description',
+  );
+  @override
+  late final GeneratedColumn<String> description = GeneratedColumn<String>(
+    'description',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _entryDateMeta = const VerificationMeta(
+    'entryDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> entryDate = GeneratedColumn<DateTime>(
+    'entry_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: DateTime.now,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: DateTime.now,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    partyId,
+    invoiceId,
+    voucherId,
+    entryType,
+    debitPaisa,
+    creditPaisa,
+    paymentMethod,
+    description,
+    entryDate,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'khata_entries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<KhataEntry> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('party_id')) {
+      context.handle(
+        _partyIdMeta,
+        partyId.isAcceptableOrUnknown(data['party_id']!, _partyIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_partyIdMeta);
+    }
+    if (data.containsKey('invoice_id')) {
+      context.handle(
+        _invoiceIdMeta,
+        invoiceId.isAcceptableOrUnknown(data['invoice_id']!, _invoiceIdMeta),
+      );
+    }
+    if (data.containsKey('voucher_id')) {
+      context.handle(
+        _voucherIdMeta,
+        voucherId.isAcceptableOrUnknown(data['voucher_id']!, _voucherIdMeta),
+      );
+    }
+    if (data.containsKey('entry_type')) {
+      context.handle(
+        _entryTypeMeta,
+        entryType.isAcceptableOrUnknown(data['entry_type']!, _entryTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entryTypeMeta);
+    }
+    if (data.containsKey('debit_paisa')) {
+      context.handle(
+        _debitPaisaMeta,
+        debitPaisa.isAcceptableOrUnknown(data['debit_paisa']!, _debitPaisaMeta),
+      );
+    }
+    if (data.containsKey('credit_paisa')) {
+      context.handle(
+        _creditPaisaMeta,
+        creditPaisa.isAcceptableOrUnknown(
+          data['credit_paisa']!,
+          _creditPaisaMeta,
+        ),
+      );
+    }
+    if (data.containsKey('payment_method')) {
+      context.handle(
+        _paymentMethodMeta,
+        paymentMethod.isAcceptableOrUnknown(
+          data['payment_method']!,
+          _paymentMethodMeta,
+        ),
+      );
+    }
+    if (data.containsKey('description')) {
+      context.handle(
+        _descriptionMeta,
+        description.isAcceptableOrUnknown(
+          data['description']!,
+          _descriptionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('entry_date')) {
+      context.handle(
+        _entryDateMeta,
+        entryDate.isAcceptableOrUnknown(data['entry_date']!, _entryDateMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  KhataEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return KhataEntry(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      partyId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}party_id'],
+      )!,
+      invoiceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}invoice_id'],
+      ),
+      voucherId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}voucher_id'],
+      ),
+      entryType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entry_type'],
+      )!,
+      debitPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}debit_paisa'],
+      )!,
+      creditPaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}credit_paisa'],
+      )!,
+      paymentMethod: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payment_method'],
+      ),
+      description: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}description'],
+      ),
+      entryDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}entry_date'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $KhataEntriesTable createAlias(String alias) {
+    return $KhataEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class KhataEntry extends DataClass implements Insertable<KhataEntry> {
+  final String id;
+  final String partyId;
+  final String? invoiceId;
+  final String? voucherId;
+
+  /// `'sale_debit'`, `'purchase_credit'`, `'receipt_credit'`,
+  /// `'payment_debit'`, or `'adjustment'`.
+  final String entryType;
+  final int debitPaisa;
+  final int creditPaisa;
+  final String? paymentMethod;
+  final String? description;
+  final DateTime entryDate;
+  final DateTime createdAt;
+  const KhataEntry({
+    required this.id,
+    required this.partyId,
+    this.invoiceId,
+    this.voucherId,
+    required this.entryType,
+    required this.debitPaisa,
+    required this.creditPaisa,
+    this.paymentMethod,
+    this.description,
+    required this.entryDate,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['party_id'] = Variable<String>(partyId);
+    if (!nullToAbsent || invoiceId != null) {
+      map['invoice_id'] = Variable<String>(invoiceId);
+    }
+    if (!nullToAbsent || voucherId != null) {
+      map['voucher_id'] = Variable<String>(voucherId);
+    }
+    map['entry_type'] = Variable<String>(entryType);
+    map['debit_paisa'] = Variable<int>(debitPaisa);
+    map['credit_paisa'] = Variable<int>(creditPaisa);
+    if (!nullToAbsent || paymentMethod != null) {
+      map['payment_method'] = Variable<String>(paymentMethod);
+    }
+    if (!nullToAbsent || description != null) {
+      map['description'] = Variable<String>(description);
+    }
+    map['entry_date'] = Variable<DateTime>(entryDate);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  KhataEntriesCompanion toCompanion(bool nullToAbsent) {
+    return KhataEntriesCompanion(
+      id: Value(id),
+      partyId: Value(partyId),
+      invoiceId: invoiceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(invoiceId),
+      voucherId: voucherId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(voucherId),
+      entryType: Value(entryType),
+      debitPaisa: Value(debitPaisa),
+      creditPaisa: Value(creditPaisa),
+      paymentMethod: paymentMethod == null && nullToAbsent
+          ? const Value.absent()
+          : Value(paymentMethod),
+      description: description == null && nullToAbsent
+          ? const Value.absent()
+          : Value(description),
+      entryDate: Value(entryDate),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory KhataEntry.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return KhataEntry(
+      id: serializer.fromJson<String>(json['id']),
+      partyId: serializer.fromJson<String>(json['partyId']),
+      invoiceId: serializer.fromJson<String?>(json['invoiceId']),
+      voucherId: serializer.fromJson<String?>(json['voucherId']),
+      entryType: serializer.fromJson<String>(json['entryType']),
+      debitPaisa: serializer.fromJson<int>(json['debitPaisa']),
+      creditPaisa: serializer.fromJson<int>(json['creditPaisa']),
+      paymentMethod: serializer.fromJson<String?>(json['paymentMethod']),
+      description: serializer.fromJson<String?>(json['description']),
+      entryDate: serializer.fromJson<DateTime>(json['entryDate']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'partyId': serializer.toJson<String>(partyId),
+      'invoiceId': serializer.toJson<String?>(invoiceId),
+      'voucherId': serializer.toJson<String?>(voucherId),
+      'entryType': serializer.toJson<String>(entryType),
+      'debitPaisa': serializer.toJson<int>(debitPaisa),
+      'creditPaisa': serializer.toJson<int>(creditPaisa),
+      'paymentMethod': serializer.toJson<String?>(paymentMethod),
+      'description': serializer.toJson<String?>(description),
+      'entryDate': serializer.toJson<DateTime>(entryDate),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  KhataEntry copyWith({
+    String? id,
+    String? partyId,
+    Value<String?> invoiceId = const Value.absent(),
+    Value<String?> voucherId = const Value.absent(),
+    String? entryType,
+    int? debitPaisa,
+    int? creditPaisa,
+    Value<String?> paymentMethod = const Value.absent(),
+    Value<String?> description = const Value.absent(),
+    DateTime? entryDate,
+    DateTime? createdAt,
+  }) => KhataEntry(
+    id: id ?? this.id,
+    partyId: partyId ?? this.partyId,
+    invoiceId: invoiceId.present ? invoiceId.value : this.invoiceId,
+    voucherId: voucherId.present ? voucherId.value : this.voucherId,
+    entryType: entryType ?? this.entryType,
+    debitPaisa: debitPaisa ?? this.debitPaisa,
+    creditPaisa: creditPaisa ?? this.creditPaisa,
+    paymentMethod: paymentMethod.present
+        ? paymentMethod.value
+        : this.paymentMethod,
+    description: description.present ? description.value : this.description,
+    entryDate: entryDate ?? this.entryDate,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  KhataEntry copyWithCompanion(KhataEntriesCompanion data) {
+    return KhataEntry(
+      id: data.id.present ? data.id.value : this.id,
+      partyId: data.partyId.present ? data.partyId.value : this.partyId,
+      invoiceId: data.invoiceId.present ? data.invoiceId.value : this.invoiceId,
+      voucherId: data.voucherId.present ? data.voucherId.value : this.voucherId,
+      entryType: data.entryType.present ? data.entryType.value : this.entryType,
+      debitPaisa: data.debitPaisa.present
+          ? data.debitPaisa.value
+          : this.debitPaisa,
+      creditPaisa: data.creditPaisa.present
+          ? data.creditPaisa.value
+          : this.creditPaisa,
+      paymentMethod: data.paymentMethod.present
+          ? data.paymentMethod.value
+          : this.paymentMethod,
+      description: data.description.present
+          ? data.description.value
+          : this.description,
+      entryDate: data.entryDate.present ? data.entryDate.value : this.entryDate,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('KhataEntry(')
+          ..write('id: $id, ')
+          ..write('partyId: $partyId, ')
+          ..write('invoiceId: $invoiceId, ')
+          ..write('voucherId: $voucherId, ')
+          ..write('entryType: $entryType, ')
+          ..write('debitPaisa: $debitPaisa, ')
+          ..write('creditPaisa: $creditPaisa, ')
+          ..write('paymentMethod: $paymentMethod, ')
+          ..write('description: $description, ')
+          ..write('entryDate: $entryDate, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    partyId,
+    invoiceId,
+    voucherId,
+    entryType,
+    debitPaisa,
+    creditPaisa,
+    paymentMethod,
+    description,
+    entryDate,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is KhataEntry &&
+          other.id == this.id &&
+          other.partyId == this.partyId &&
+          other.invoiceId == this.invoiceId &&
+          other.voucherId == this.voucherId &&
+          other.entryType == this.entryType &&
+          other.debitPaisa == this.debitPaisa &&
+          other.creditPaisa == this.creditPaisa &&
+          other.paymentMethod == this.paymentMethod &&
+          other.description == this.description &&
+          other.entryDate == this.entryDate &&
+          other.createdAt == this.createdAt);
+}
+
+class KhataEntriesCompanion extends UpdateCompanion<KhataEntry> {
+  final Value<String> id;
+  final Value<String> partyId;
+  final Value<String?> invoiceId;
+  final Value<String?> voucherId;
+  final Value<String> entryType;
+  final Value<int> debitPaisa;
+  final Value<int> creditPaisa;
+  final Value<String?> paymentMethod;
+  final Value<String?> description;
+  final Value<DateTime> entryDate;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const KhataEntriesCompanion({
+    this.id = const Value.absent(),
+    this.partyId = const Value.absent(),
+    this.invoiceId = const Value.absent(),
+    this.voucherId = const Value.absent(),
+    this.entryType = const Value.absent(),
+    this.debitPaisa = const Value.absent(),
+    this.creditPaisa = const Value.absent(),
+    this.paymentMethod = const Value.absent(),
+    this.description = const Value.absent(),
+    this.entryDate = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  KhataEntriesCompanion.insert({
+    this.id = const Value.absent(),
+    required String partyId,
+    this.invoiceId = const Value.absent(),
+    this.voucherId = const Value.absent(),
+    required String entryType,
+    this.debitPaisa = const Value.absent(),
+    this.creditPaisa = const Value.absent(),
+    this.paymentMethod = const Value.absent(),
+    this.description = const Value.absent(),
+    this.entryDate = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : partyId = Value(partyId),
+       entryType = Value(entryType);
+  static Insertable<KhataEntry> custom({
+    Expression<String>? id,
+    Expression<String>? partyId,
+    Expression<String>? invoiceId,
+    Expression<String>? voucherId,
+    Expression<String>? entryType,
+    Expression<int>? debitPaisa,
+    Expression<int>? creditPaisa,
+    Expression<String>? paymentMethod,
+    Expression<String>? description,
+    Expression<DateTime>? entryDate,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (partyId != null) 'party_id': partyId,
+      if (invoiceId != null) 'invoice_id': invoiceId,
+      if (voucherId != null) 'voucher_id': voucherId,
+      if (entryType != null) 'entry_type': entryType,
+      if (debitPaisa != null) 'debit_paisa': debitPaisa,
+      if (creditPaisa != null) 'credit_paisa': creditPaisa,
+      if (paymentMethod != null) 'payment_method': paymentMethod,
+      if (description != null) 'description': description,
+      if (entryDate != null) 'entry_date': entryDate,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  KhataEntriesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? partyId,
+    Value<String?>? invoiceId,
+    Value<String?>? voucherId,
+    Value<String>? entryType,
+    Value<int>? debitPaisa,
+    Value<int>? creditPaisa,
+    Value<String?>? paymentMethod,
+    Value<String?>? description,
+    Value<DateTime>? entryDate,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return KhataEntriesCompanion(
+      id: id ?? this.id,
+      partyId: partyId ?? this.partyId,
+      invoiceId: invoiceId ?? this.invoiceId,
+      voucherId: voucherId ?? this.voucherId,
+      entryType: entryType ?? this.entryType,
+      debitPaisa: debitPaisa ?? this.debitPaisa,
+      creditPaisa: creditPaisa ?? this.creditPaisa,
+      paymentMethod: paymentMethod ?? this.paymentMethod,
+      description: description ?? this.description,
+      entryDate: entryDate ?? this.entryDate,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (partyId.present) {
+      map['party_id'] = Variable<String>(partyId.value);
+    }
+    if (invoiceId.present) {
+      map['invoice_id'] = Variable<String>(invoiceId.value);
+    }
+    if (voucherId.present) {
+      map['voucher_id'] = Variable<String>(voucherId.value);
+    }
+    if (entryType.present) {
+      map['entry_type'] = Variable<String>(entryType.value);
+    }
+    if (debitPaisa.present) {
+      map['debit_paisa'] = Variable<int>(debitPaisa.value);
+    }
+    if (creditPaisa.present) {
+      map['credit_paisa'] = Variable<int>(creditPaisa.value);
+    }
+    if (paymentMethod.present) {
+      map['payment_method'] = Variable<String>(paymentMethod.value);
+    }
+    if (description.present) {
+      map['description'] = Variable<String>(description.value);
+    }
+    if (entryDate.present) {
+      map['entry_date'] = Variable<DateTime>(entryDate.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('KhataEntriesCompanion(')
+          ..write('id: $id, ')
+          ..write('partyId: $partyId, ')
+          ..write('invoiceId: $invoiceId, ')
+          ..write('voucherId: $voucherId, ')
+          ..write('entryType: $entryType, ')
+          ..write('debitPaisa: $debitPaisa, ')
+          ..write('creditPaisa: $creditPaisa, ')
+          ..write('paymentMethod: $paymentMethod, ')
+          ..write('description: $description, ')
+          ..write('entryDate: $entryDate, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $BardanaMovementsTable extends BardanaMovements
+    with TableInfo<$BardanaMovementsTable, BardanaMovement> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BardanaMovementsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: generateUuidV7,
+  );
+  static const VerificationMeta _partyIdMeta = const VerificationMeta(
+    'partyId',
+  );
+  @override
+  late final GeneratedColumn<String> partyId = GeneratedColumn<String>(
+    'party_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _godownIdMeta = const VerificationMeta(
+    'godownId',
+  );
+  @override
+  late final GeneratedColumn<String> godownId = GeneratedColumn<String>(
+    'godown_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _invoiceIdMeta = const VerificationMeta(
+    'invoiceId',
+  );
+  @override
+  late final GeneratedColumn<String> invoiceId = GeneratedColumn<String>(
+    'invoice_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _commodityIdMeta = const VerificationMeta(
+    'commodityId',
+  );
+  @override
+  late final GeneratedColumn<String> commodityId = GeneratedColumn<String>(
+    'commodity_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _packingIdMeta = const VerificationMeta(
+    'packingId',
+  );
+  @override
+  late final GeneratedColumn<String> packingId = GeneratedColumn<String>(
+    'packing_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _bardanaTypeMeta = const VerificationMeta(
+    'bardanaType',
+  );
+  @override
+  late final GeneratedColumn<String> bardanaType = GeneratedColumn<String>(
+    'bardana_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _quantityDeltaMeta = const VerificationMeta(
+    'quantityDelta',
+  );
+  @override
+  late final GeneratedColumn<int> quantityDelta = GeneratedColumn<int>(
+    'quantity_delta',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _movementTypeMeta = const VerificationMeta(
+    'movementType',
+  );
+  @override
+  late final GeneratedColumn<String> movementType = GeneratedColumn<String>(
+    'movement_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _unitValuePaisaMeta = const VerificationMeta(
+    'unitValuePaisa',
+  );
+  @override
+  late final GeneratedColumn<int> unitValuePaisa = GeneratedColumn<int>(
+    'unit_value_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _occurredAtMeta = const VerificationMeta(
+    'occurredAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> occurredAt = GeneratedColumn<DateTime>(
+    'occurred_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: DateTime.now,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: DateTime.now,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    partyId,
+    godownId,
+    invoiceId,
+    commodityId,
+    packingId,
+    bardanaType,
+    quantityDelta,
+    movementType,
+    unitValuePaisa,
+    notes,
+    occurredAt,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'bardana_movements';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<BardanaMovement> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('party_id')) {
+      context.handle(
+        _partyIdMeta,
+        partyId.isAcceptableOrUnknown(data['party_id']!, _partyIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_partyIdMeta);
+    }
+    if (data.containsKey('godown_id')) {
+      context.handle(
+        _godownIdMeta,
+        godownId.isAcceptableOrUnknown(data['godown_id']!, _godownIdMeta),
+      );
+    }
+    if (data.containsKey('invoice_id')) {
+      context.handle(
+        _invoiceIdMeta,
+        invoiceId.isAcceptableOrUnknown(data['invoice_id']!, _invoiceIdMeta),
+      );
+    }
+    if (data.containsKey('commodity_id')) {
+      context.handle(
+        _commodityIdMeta,
+        commodityId.isAcceptableOrUnknown(
+          data['commodity_id']!,
+          _commodityIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('packing_id')) {
+      context.handle(
+        _packingIdMeta,
+        packingId.isAcceptableOrUnknown(data['packing_id']!, _packingIdMeta),
+      );
+    }
+    if (data.containsKey('bardana_type')) {
+      context.handle(
+        _bardanaTypeMeta,
+        bardanaType.isAcceptableOrUnknown(
+          data['bardana_type']!,
+          _bardanaTypeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_bardanaTypeMeta);
+    }
+    if (data.containsKey('quantity_delta')) {
+      context.handle(
+        _quantityDeltaMeta,
+        quantityDelta.isAcceptableOrUnknown(
+          data['quantity_delta']!,
+          _quantityDeltaMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_quantityDeltaMeta);
+    }
+    if (data.containsKey('movement_type')) {
+      context.handle(
+        _movementTypeMeta,
+        movementType.isAcceptableOrUnknown(
+          data['movement_type']!,
+          _movementTypeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_movementTypeMeta);
+    }
+    if (data.containsKey('unit_value_paisa')) {
+      context.handle(
+        _unitValuePaisaMeta,
+        unitValuePaisa.isAcceptableOrUnknown(
+          data['unit_value_paisa']!,
+          _unitValuePaisaMeta,
+        ),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('occurred_at')) {
+      context.handle(
+        _occurredAtMeta,
+        occurredAt.isAcceptableOrUnknown(data['occurred_at']!, _occurredAtMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  BardanaMovement map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BardanaMovement(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      partyId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}party_id'],
+      )!,
+      godownId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}godown_id'],
+      ),
+      invoiceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}invoice_id'],
+      ),
+      commodityId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}commodity_id'],
+      ),
+      packingId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}packing_id'],
+      ),
+      bardanaType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}bardana_type'],
+      )!,
+      quantityDelta: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}quantity_delta'],
+      )!,
+      movementType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}movement_type'],
+      )!,
+      unitValuePaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}unit_value_paisa'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+      occurredAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}occurred_at'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $BardanaMovementsTable createAlias(String alias) {
+    return $BardanaMovementsTable(attachedDatabase, alias);
+  }
+}
+
+class BardanaMovement extends DataClass implements Insertable<BardanaMovement> {
+  final String id;
+  final String partyId;
+  final String? godownId;
+  final String? invoiceId;
+  final String? commodityId;
+  final String? packingId;
+
+  /// E.g. `'100kg Bori'`, `'50kg Katta'`, `'Jute Bori'`.
+  final String bardanaType;
+
+  /// Signed change in bag count (`-` issued to customer, `+` returned/received).
+  final int quantityDelta;
+
+  /// `'sale_out'`, `'purchase_in'`, `'return_in'`, `'return_out'`, or `'adjustment'`.
+  final String movementType;
+  final int unitValuePaisa;
+  final String? notes;
+  final DateTime occurredAt;
+  final DateTime createdAt;
+  const BardanaMovement({
+    required this.id,
+    required this.partyId,
+    this.godownId,
+    this.invoiceId,
+    this.commodityId,
+    this.packingId,
+    required this.bardanaType,
+    required this.quantityDelta,
+    required this.movementType,
+    required this.unitValuePaisa,
+    this.notes,
+    required this.occurredAt,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['party_id'] = Variable<String>(partyId);
+    if (!nullToAbsent || godownId != null) {
+      map['godown_id'] = Variable<String>(godownId);
+    }
+    if (!nullToAbsent || invoiceId != null) {
+      map['invoice_id'] = Variable<String>(invoiceId);
+    }
+    if (!nullToAbsent || commodityId != null) {
+      map['commodity_id'] = Variable<String>(commodityId);
+    }
+    if (!nullToAbsent || packingId != null) {
+      map['packing_id'] = Variable<String>(packingId);
+    }
+    map['bardana_type'] = Variable<String>(bardanaType);
+    map['quantity_delta'] = Variable<int>(quantityDelta);
+    map['movement_type'] = Variable<String>(movementType);
+    map['unit_value_paisa'] = Variable<int>(unitValuePaisa);
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    map['occurred_at'] = Variable<DateTime>(occurredAt);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  BardanaMovementsCompanion toCompanion(bool nullToAbsent) {
+    return BardanaMovementsCompanion(
+      id: Value(id),
+      partyId: Value(partyId),
+      godownId: godownId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(godownId),
+      invoiceId: invoiceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(invoiceId),
+      commodityId: commodityId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(commodityId),
+      packingId: packingId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(packingId),
+      bardanaType: Value(bardanaType),
+      quantityDelta: Value(quantityDelta),
+      movementType: Value(movementType),
+      unitValuePaisa: Value(unitValuePaisa),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+      occurredAt: Value(occurredAt),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory BardanaMovement.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BardanaMovement(
+      id: serializer.fromJson<String>(json['id']),
+      partyId: serializer.fromJson<String>(json['partyId']),
+      godownId: serializer.fromJson<String?>(json['godownId']),
+      invoiceId: serializer.fromJson<String?>(json['invoiceId']),
+      commodityId: serializer.fromJson<String?>(json['commodityId']),
+      packingId: serializer.fromJson<String?>(json['packingId']),
+      bardanaType: serializer.fromJson<String>(json['bardanaType']),
+      quantityDelta: serializer.fromJson<int>(json['quantityDelta']),
+      movementType: serializer.fromJson<String>(json['movementType']),
+      unitValuePaisa: serializer.fromJson<int>(json['unitValuePaisa']),
+      notes: serializer.fromJson<String?>(json['notes']),
+      occurredAt: serializer.fromJson<DateTime>(json['occurredAt']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'partyId': serializer.toJson<String>(partyId),
+      'godownId': serializer.toJson<String?>(godownId),
+      'invoiceId': serializer.toJson<String?>(invoiceId),
+      'commodityId': serializer.toJson<String?>(commodityId),
+      'packingId': serializer.toJson<String?>(packingId),
+      'bardanaType': serializer.toJson<String>(bardanaType),
+      'quantityDelta': serializer.toJson<int>(quantityDelta),
+      'movementType': serializer.toJson<String>(movementType),
+      'unitValuePaisa': serializer.toJson<int>(unitValuePaisa),
+      'notes': serializer.toJson<String?>(notes),
+      'occurredAt': serializer.toJson<DateTime>(occurredAt),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  BardanaMovement copyWith({
+    String? id,
+    String? partyId,
+    Value<String?> godownId = const Value.absent(),
+    Value<String?> invoiceId = const Value.absent(),
+    Value<String?> commodityId = const Value.absent(),
+    Value<String?> packingId = const Value.absent(),
+    String? bardanaType,
+    int? quantityDelta,
+    String? movementType,
+    int? unitValuePaisa,
+    Value<String?> notes = const Value.absent(),
+    DateTime? occurredAt,
+    DateTime? createdAt,
+  }) => BardanaMovement(
+    id: id ?? this.id,
+    partyId: partyId ?? this.partyId,
+    godownId: godownId.present ? godownId.value : this.godownId,
+    invoiceId: invoiceId.present ? invoiceId.value : this.invoiceId,
+    commodityId: commodityId.present ? commodityId.value : this.commodityId,
+    packingId: packingId.present ? packingId.value : this.packingId,
+    bardanaType: bardanaType ?? this.bardanaType,
+    quantityDelta: quantityDelta ?? this.quantityDelta,
+    movementType: movementType ?? this.movementType,
+    unitValuePaisa: unitValuePaisa ?? this.unitValuePaisa,
+    notes: notes.present ? notes.value : this.notes,
+    occurredAt: occurredAt ?? this.occurredAt,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  BardanaMovement copyWithCompanion(BardanaMovementsCompanion data) {
+    return BardanaMovement(
+      id: data.id.present ? data.id.value : this.id,
+      partyId: data.partyId.present ? data.partyId.value : this.partyId,
+      godownId: data.godownId.present ? data.godownId.value : this.godownId,
+      invoiceId: data.invoiceId.present ? data.invoiceId.value : this.invoiceId,
+      commodityId: data.commodityId.present
+          ? data.commodityId.value
+          : this.commodityId,
+      packingId: data.packingId.present ? data.packingId.value : this.packingId,
+      bardanaType: data.bardanaType.present
+          ? data.bardanaType.value
+          : this.bardanaType,
+      quantityDelta: data.quantityDelta.present
+          ? data.quantityDelta.value
+          : this.quantityDelta,
+      movementType: data.movementType.present
+          ? data.movementType.value
+          : this.movementType,
+      unitValuePaisa: data.unitValuePaisa.present
+          ? data.unitValuePaisa.value
+          : this.unitValuePaisa,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      occurredAt: data.occurredAt.present
+          ? data.occurredAt.value
+          : this.occurredAt,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BardanaMovement(')
+          ..write('id: $id, ')
+          ..write('partyId: $partyId, ')
+          ..write('godownId: $godownId, ')
+          ..write('invoiceId: $invoiceId, ')
+          ..write('commodityId: $commodityId, ')
+          ..write('packingId: $packingId, ')
+          ..write('bardanaType: $bardanaType, ')
+          ..write('quantityDelta: $quantityDelta, ')
+          ..write('movementType: $movementType, ')
+          ..write('unitValuePaisa: $unitValuePaisa, ')
+          ..write('notes: $notes, ')
+          ..write('occurredAt: $occurredAt, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    partyId,
+    godownId,
+    invoiceId,
+    commodityId,
+    packingId,
+    bardanaType,
+    quantityDelta,
+    movementType,
+    unitValuePaisa,
+    notes,
+    occurredAt,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BardanaMovement &&
+          other.id == this.id &&
+          other.partyId == this.partyId &&
+          other.godownId == this.godownId &&
+          other.invoiceId == this.invoiceId &&
+          other.commodityId == this.commodityId &&
+          other.packingId == this.packingId &&
+          other.bardanaType == this.bardanaType &&
+          other.quantityDelta == this.quantityDelta &&
+          other.movementType == this.movementType &&
+          other.unitValuePaisa == this.unitValuePaisa &&
+          other.notes == this.notes &&
+          other.occurredAt == this.occurredAt &&
+          other.createdAt == this.createdAt);
+}
+
+class BardanaMovementsCompanion extends UpdateCompanion<BardanaMovement> {
+  final Value<String> id;
+  final Value<String> partyId;
+  final Value<String?> godownId;
+  final Value<String?> invoiceId;
+  final Value<String?> commodityId;
+  final Value<String?> packingId;
+  final Value<String> bardanaType;
+  final Value<int> quantityDelta;
+  final Value<String> movementType;
+  final Value<int> unitValuePaisa;
+  final Value<String?> notes;
+  final Value<DateTime> occurredAt;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const BardanaMovementsCompanion({
+    this.id = const Value.absent(),
+    this.partyId = const Value.absent(),
+    this.godownId = const Value.absent(),
+    this.invoiceId = const Value.absent(),
+    this.commodityId = const Value.absent(),
+    this.packingId = const Value.absent(),
+    this.bardanaType = const Value.absent(),
+    this.quantityDelta = const Value.absent(),
+    this.movementType = const Value.absent(),
+    this.unitValuePaisa = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.occurredAt = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  BardanaMovementsCompanion.insert({
+    this.id = const Value.absent(),
+    required String partyId,
+    this.godownId = const Value.absent(),
+    this.invoiceId = const Value.absent(),
+    this.commodityId = const Value.absent(),
+    this.packingId = const Value.absent(),
+    required String bardanaType,
+    required int quantityDelta,
+    required String movementType,
+    this.unitValuePaisa = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.occurredAt = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : partyId = Value(partyId),
+       bardanaType = Value(bardanaType),
+       quantityDelta = Value(quantityDelta),
+       movementType = Value(movementType);
+  static Insertable<BardanaMovement> custom({
+    Expression<String>? id,
+    Expression<String>? partyId,
+    Expression<String>? godownId,
+    Expression<String>? invoiceId,
+    Expression<String>? commodityId,
+    Expression<String>? packingId,
+    Expression<String>? bardanaType,
+    Expression<int>? quantityDelta,
+    Expression<String>? movementType,
+    Expression<int>? unitValuePaisa,
+    Expression<String>? notes,
+    Expression<DateTime>? occurredAt,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (partyId != null) 'party_id': partyId,
+      if (godownId != null) 'godown_id': godownId,
+      if (invoiceId != null) 'invoice_id': invoiceId,
+      if (commodityId != null) 'commodity_id': commodityId,
+      if (packingId != null) 'packing_id': packingId,
+      if (bardanaType != null) 'bardana_type': bardanaType,
+      if (quantityDelta != null) 'quantity_delta': quantityDelta,
+      if (movementType != null) 'movement_type': movementType,
+      if (unitValuePaisa != null) 'unit_value_paisa': unitValuePaisa,
+      if (notes != null) 'notes': notes,
+      if (occurredAt != null) 'occurred_at': occurredAt,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  BardanaMovementsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? partyId,
+    Value<String?>? godownId,
+    Value<String?>? invoiceId,
+    Value<String?>? commodityId,
+    Value<String?>? packingId,
+    Value<String>? bardanaType,
+    Value<int>? quantityDelta,
+    Value<String>? movementType,
+    Value<int>? unitValuePaisa,
+    Value<String?>? notes,
+    Value<DateTime>? occurredAt,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return BardanaMovementsCompanion(
+      id: id ?? this.id,
+      partyId: partyId ?? this.partyId,
+      godownId: godownId ?? this.godownId,
+      invoiceId: invoiceId ?? this.invoiceId,
+      commodityId: commodityId ?? this.commodityId,
+      packingId: packingId ?? this.packingId,
+      bardanaType: bardanaType ?? this.bardanaType,
+      quantityDelta: quantityDelta ?? this.quantityDelta,
+      movementType: movementType ?? this.movementType,
+      unitValuePaisa: unitValuePaisa ?? this.unitValuePaisa,
+      notes: notes ?? this.notes,
+      occurredAt: occurredAt ?? this.occurredAt,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (partyId.present) {
+      map['party_id'] = Variable<String>(partyId.value);
+    }
+    if (godownId.present) {
+      map['godown_id'] = Variable<String>(godownId.value);
+    }
+    if (invoiceId.present) {
+      map['invoice_id'] = Variable<String>(invoiceId.value);
+    }
+    if (commodityId.present) {
+      map['commodity_id'] = Variable<String>(commodityId.value);
+    }
+    if (packingId.present) {
+      map['packing_id'] = Variable<String>(packingId.value);
+    }
+    if (bardanaType.present) {
+      map['bardana_type'] = Variable<String>(bardanaType.value);
+    }
+    if (quantityDelta.present) {
+      map['quantity_delta'] = Variable<int>(quantityDelta.value);
+    }
+    if (movementType.present) {
+      map['movement_type'] = Variable<String>(movementType.value);
+    }
+    if (unitValuePaisa.present) {
+      map['unit_value_paisa'] = Variable<int>(unitValuePaisa.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (occurredAt.present) {
+      map['occurred_at'] = Variable<DateTime>(occurredAt.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BardanaMovementsCompanion(')
+          ..write('id: $id, ')
+          ..write('partyId: $partyId, ')
+          ..write('godownId: $godownId, ')
+          ..write('invoiceId: $invoiceId, ')
+          ..write('commodityId: $commodityId, ')
+          ..write('packingId: $packingId, ')
+          ..write('bardanaType: $bardanaType, ')
+          ..write('quantityDelta: $quantityDelta, ')
+          ..write('movementType: $movementType, ')
+          ..write('unitValuePaisa: $unitValuePaisa, ')
+          ..write('notes: $notes, ')
+          ..write('occurredAt: $occurredAt, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -5783,6 +9280,12 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $VoucherItemsTable voucherItems = $VoucherItemsTable(this);
   late final $StockMovementsTable stockMovements = $StockMovementsTable(this);
   late final $LedgerEntriesTable ledgerEntries = $LedgerEntriesTable(this);
+  late final $InvoicesTable invoices = $InvoicesTable(this);
+  late final $InvoiceItemsTable invoiceItems = $InvoiceItemsTable(this);
+  late final $KhataEntriesTable khataEntries = $KhataEntriesTable(this);
+  late final $BardanaMovementsTable bardanaMovements = $BardanaMovementsTable(
+    this,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -5796,6 +9299,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     voucherItems,
     stockMovements,
     ledgerEntries,
+    invoices,
+    invoiceItems,
+    khataEntries,
+    bardanaMovements,
   ];
 }
 
@@ -8586,6 +12093,1658 @@ typedef $$LedgerEntriesTableProcessedTableManager =
       LedgerEntry,
       PrefetchHooks Function()
     >;
+typedef $$InvoicesTableCreateCompanionBuilder = InvoicesCompanion Function({
+  Value<String> id,
+  required String invoiceNumber,
+  Value<String> invoiceMode,
+  Value<String> transactionType,
+  required String partyId,
+  Value<String?> godownId,
+  Value<int> subtotalPaisa,
+  Value<int> arhatCommissionBps,
+  Value<int> arhatCommissionPaisa,
+  Value<int> mazdooriPaisa,
+  Value<int> kirayaPaisa,
+  Value<int> discountPaisa,
+  Value<int> netTotalPaisa,
+  Value<int> paidPaisa,
+  Value<String> paymentMethod,
+  Value<String> status,
+  Value<String?> notes,
+  Value<DateTime> invoiceDate,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  Value<int> rowid,
+});
+typedef $$InvoicesTableUpdateCompanionBuilder = InvoicesCompanion Function({
+  Value<String> id,
+  Value<String> invoiceNumber,
+  Value<String> invoiceMode,
+  Value<String> transactionType,
+  Value<String> partyId,
+  Value<String?> godownId,
+  Value<int> subtotalPaisa,
+  Value<int> arhatCommissionBps,
+  Value<int> arhatCommissionPaisa,
+  Value<int> mazdooriPaisa,
+  Value<int> kirayaPaisa,
+  Value<int> discountPaisa,
+  Value<int> netTotalPaisa,
+  Value<int> paidPaisa,
+  Value<String> paymentMethod,
+  Value<String> status,
+  Value<String?> notes,
+  Value<DateTime> invoiceDate,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  Value<int> rowid,
+});
+
+class $$InvoicesTableFilterComposer
+    extends Composer<_$AppDatabase, $InvoicesTable> {
+  $$InvoicesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get invoiceNumber => $composableBuilder(
+    column: $table.invoiceNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get invoiceMode => $composableBuilder(
+    column: $table.invoiceMode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get transactionType => $composableBuilder(
+    column: $table.transactionType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get partyId => $composableBuilder(
+    column: $table.partyId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get godownId => $composableBuilder(
+    column: $table.godownId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get subtotalPaisa => $composableBuilder(
+    column: $table.subtotalPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get arhatCommissionBps => $composableBuilder(
+    column: $table.arhatCommissionBps,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get arhatCommissionPaisa => $composableBuilder(
+    column: $table.arhatCommissionPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get mazdooriPaisa => $composableBuilder(
+    column: $table.mazdooriPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get kirayaPaisa => $composableBuilder(
+    column: $table.kirayaPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get discountPaisa => $composableBuilder(
+    column: $table.discountPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get netTotalPaisa => $composableBuilder(
+    column: $table.netTotalPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get paidPaisa => $composableBuilder(
+    column: $table.paidPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paymentMethod => $composableBuilder(
+    column: $table.paymentMethod,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get invoiceDate => $composableBuilder(
+    column: $table.invoiceDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$InvoicesTableOrderingComposer
+    extends Composer<_$AppDatabase, $InvoicesTable> {
+  $$InvoicesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get invoiceNumber => $composableBuilder(
+    column: $table.invoiceNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get invoiceMode => $composableBuilder(
+    column: $table.invoiceMode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get transactionType => $composableBuilder(
+    column: $table.transactionType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get partyId => $composableBuilder(
+    column: $table.partyId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get godownId => $composableBuilder(
+    column: $table.godownId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get subtotalPaisa => $composableBuilder(
+    column: $table.subtotalPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get arhatCommissionBps => $composableBuilder(
+    column: $table.arhatCommissionBps,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get arhatCommissionPaisa => $composableBuilder(
+    column: $table.arhatCommissionPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get mazdooriPaisa => $composableBuilder(
+    column: $table.mazdooriPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get kirayaPaisa => $composableBuilder(
+    column: $table.kirayaPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get discountPaisa => $composableBuilder(
+    column: $table.discountPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get netTotalPaisa => $composableBuilder(
+    column: $table.netTotalPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get paidPaisa => $composableBuilder(
+    column: $table.paidPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paymentMethod => $composableBuilder(
+    column: $table.paymentMethod,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get invoiceDate => $composableBuilder(
+    column: $table.invoiceDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$InvoicesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $InvoicesTable> {
+  $$InvoicesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get invoiceNumber => $composableBuilder(
+    column: $table.invoiceNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get invoiceMode => $composableBuilder(
+    column: $table.invoiceMode,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get transactionType => $composableBuilder(
+    column: $table.transactionType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get partyId =>
+      $composableBuilder(column: $table.partyId, builder: (column) => column);
+
+  GeneratedColumn<String> get godownId =>
+      $composableBuilder(column: $table.godownId, builder: (column) => column);
+
+  GeneratedColumn<int> get subtotalPaisa => $composableBuilder(
+    column: $table.subtotalPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get arhatCommissionBps => $composableBuilder(
+    column: $table.arhatCommissionBps,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get arhatCommissionPaisa => $composableBuilder(
+    column: $table.arhatCommissionPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get mazdooriPaisa => $composableBuilder(
+    column: $table.mazdooriPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get kirayaPaisa => $composableBuilder(
+    column: $table.kirayaPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get discountPaisa => $composableBuilder(
+    column: $table.discountPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get netTotalPaisa => $composableBuilder(
+    column: $table.netTotalPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get paidPaisa =>
+      $composableBuilder(column: $table.paidPaisa, builder: (column) => column);
+
+  GeneratedColumn<String> get paymentMethod => $composableBuilder(
+    column: $table.paymentMethod,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get invoiceDate => $composableBuilder(
+    column: $table.invoiceDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$InvoicesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $InvoicesTable,
+          Invoice,
+          $$InvoicesTableFilterComposer,
+          $$InvoicesTableOrderingComposer,
+          $$InvoicesTableAnnotationComposer,
+          $$InvoicesTableCreateCompanionBuilder,
+          $$InvoicesTableUpdateCompanionBuilder,
+          (Invoice, BaseReferences<_$AppDatabase, $InvoicesTable, Invoice>),
+          Invoice,
+          PrefetchHooks Function()
+        > {
+  $$InvoicesTableTableManager(_$AppDatabase db, $InvoicesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$InvoicesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$InvoicesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$InvoicesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> invoiceNumber = const Value.absent(),
+                Value<String> invoiceMode = const Value.absent(),
+                Value<String> transactionType = const Value.absent(),
+                Value<String> partyId = const Value.absent(),
+                Value<String?> godownId = const Value.absent(),
+                Value<int> subtotalPaisa = const Value.absent(),
+                Value<int> arhatCommissionBps = const Value.absent(),
+                Value<int> arhatCommissionPaisa = const Value.absent(),
+                Value<int> mazdooriPaisa = const Value.absent(),
+                Value<int> kirayaPaisa = const Value.absent(),
+                Value<int> discountPaisa = const Value.absent(),
+                Value<int> netTotalPaisa = const Value.absent(),
+                Value<int> paidPaisa = const Value.absent(),
+                Value<String> paymentMethod = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<DateTime> invoiceDate = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => InvoicesCompanion(
+                id: id,
+                invoiceNumber: invoiceNumber,
+                invoiceMode: invoiceMode,
+                transactionType: transactionType,
+                partyId: partyId,
+                godownId: godownId,
+                subtotalPaisa: subtotalPaisa,
+                arhatCommissionBps: arhatCommissionBps,
+                arhatCommissionPaisa: arhatCommissionPaisa,
+                mazdooriPaisa: mazdooriPaisa,
+                kirayaPaisa: kirayaPaisa,
+                discountPaisa: discountPaisa,
+                netTotalPaisa: netTotalPaisa,
+                paidPaisa: paidPaisa,
+                paymentMethod: paymentMethod,
+                status: status,
+                notes: notes,
+                invoiceDate: invoiceDate,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String invoiceNumber,
+                Value<String> invoiceMode = const Value.absent(),
+                Value<String> transactionType = const Value.absent(),
+                required String partyId,
+                Value<String?> godownId = const Value.absent(),
+                Value<int> subtotalPaisa = const Value.absent(),
+                Value<int> arhatCommissionBps = const Value.absent(),
+                Value<int> arhatCommissionPaisa = const Value.absent(),
+                Value<int> mazdooriPaisa = const Value.absent(),
+                Value<int> kirayaPaisa = const Value.absent(),
+                Value<int> discountPaisa = const Value.absent(),
+                Value<int> netTotalPaisa = const Value.absent(),
+                Value<int> paidPaisa = const Value.absent(),
+                Value<String> paymentMethod = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<DateTime> invoiceDate = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => InvoicesCompanion.insert(
+                id: id,
+                invoiceNumber: invoiceNumber,
+                invoiceMode: invoiceMode,
+                transactionType: transactionType,
+                partyId: partyId,
+                godownId: godownId,
+                subtotalPaisa: subtotalPaisa,
+                arhatCommissionBps: arhatCommissionBps,
+                arhatCommissionPaisa: arhatCommissionPaisa,
+                mazdooriPaisa: mazdooriPaisa,
+                kirayaPaisa: kirayaPaisa,
+                discountPaisa: discountPaisa,
+                netTotalPaisa: netTotalPaisa,
+                paidPaisa: paidPaisa,
+                paymentMethod: paymentMethod,
+                status: status,
+                notes: notes,
+                invoiceDate: invoiceDate,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$InvoicesTable, Invoice>(table),
+                  BaseReferences<_$AppDatabase, $InvoicesTable, Invoice>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$InvoicesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $InvoicesTable,
+      Invoice,
+      $$InvoicesTableFilterComposer,
+      $$InvoicesTableOrderingComposer,
+      $$InvoicesTableAnnotationComposer,
+      $$InvoicesTableCreateCompanionBuilder,
+      $$InvoicesTableUpdateCompanionBuilder,
+      (Invoice, BaseReferences<_$AppDatabase, $InvoicesTable, Invoice>),
+      Invoice,
+      PrefetchHooks Function()
+    >;
+typedef $$InvoiceItemsTableCreateCompanionBuilder =
+    InvoiceItemsCompanion Function({
+      Value<String> id,
+      required String invoiceId,
+      required String commodityId,
+      Value<String?> packingId,
+      required String godownId,
+      Value<String> unitMode,
+      required String unitLabel,
+      Value<int> boriCount,
+      Value<int> quantityMilli,
+      required int grossWeightGrams,
+      Value<int> kaatTareGrams,
+      required int netWeightGrams,
+      required int ratePaisa,
+      Value<int> rateUnitGrams,
+      required int lineTotalPaisa,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+typedef $$InvoiceItemsTableUpdateCompanionBuilder =
+    InvoiceItemsCompanion Function({
+      Value<String> id,
+      Value<String> invoiceId,
+      Value<String> commodityId,
+      Value<String?> packingId,
+      Value<String> godownId,
+      Value<String> unitMode,
+      Value<String> unitLabel,
+      Value<int> boriCount,
+      Value<int> quantityMilli,
+      Value<int> grossWeightGrams,
+      Value<int> kaatTareGrams,
+      Value<int> netWeightGrams,
+      Value<int> ratePaisa,
+      Value<int> rateUnitGrams,
+      Value<int> lineTotalPaisa,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+class $$InvoiceItemsTableFilterComposer
+    extends Composer<_$AppDatabase, $InvoiceItemsTable> {
+  $$InvoiceItemsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get invoiceId => $composableBuilder(
+    column: $table.invoiceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get commodityId => $composableBuilder(
+    column: $table.commodityId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get packingId => $composableBuilder(
+    column: $table.packingId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get godownId => $composableBuilder(
+    column: $table.godownId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get unitMode => $composableBuilder(
+    column: $table.unitMode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get unitLabel => $composableBuilder(
+    column: $table.unitLabel,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get boriCount => $composableBuilder(
+    column: $table.boriCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get quantityMilli => $composableBuilder(
+    column: $table.quantityMilli,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get grossWeightGrams => $composableBuilder(
+    column: $table.grossWeightGrams,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get kaatTareGrams => $composableBuilder(
+    column: $table.kaatTareGrams,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get netWeightGrams => $composableBuilder(
+    column: $table.netWeightGrams,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get ratePaisa => $composableBuilder(
+    column: $table.ratePaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get rateUnitGrams => $composableBuilder(
+    column: $table.rateUnitGrams,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lineTotalPaisa => $composableBuilder(
+    column: $table.lineTotalPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$InvoiceItemsTableOrderingComposer
+    extends Composer<_$AppDatabase, $InvoiceItemsTable> {
+  $$InvoiceItemsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get invoiceId => $composableBuilder(
+    column: $table.invoiceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get commodityId => $composableBuilder(
+    column: $table.commodityId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get packingId => $composableBuilder(
+    column: $table.packingId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get godownId => $composableBuilder(
+    column: $table.godownId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get unitMode => $composableBuilder(
+    column: $table.unitMode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get unitLabel => $composableBuilder(
+    column: $table.unitLabel,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get boriCount => $composableBuilder(
+    column: $table.boriCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get quantityMilli => $composableBuilder(
+    column: $table.quantityMilli,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get grossWeightGrams => $composableBuilder(
+    column: $table.grossWeightGrams,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get kaatTareGrams => $composableBuilder(
+    column: $table.kaatTareGrams,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get netWeightGrams => $composableBuilder(
+    column: $table.netWeightGrams,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get ratePaisa => $composableBuilder(
+    column: $table.ratePaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get rateUnitGrams => $composableBuilder(
+    column: $table.rateUnitGrams,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lineTotalPaisa => $composableBuilder(
+    column: $table.lineTotalPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$InvoiceItemsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $InvoiceItemsTable> {
+  $$InvoiceItemsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get invoiceId =>
+      $composableBuilder(column: $table.invoiceId, builder: (column) => column);
+
+  GeneratedColumn<String> get commodityId => $composableBuilder(
+    column: $table.commodityId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get packingId =>
+      $composableBuilder(column: $table.packingId, builder: (column) => column);
+
+  GeneratedColumn<String> get godownId =>
+      $composableBuilder(column: $table.godownId, builder: (column) => column);
+
+  GeneratedColumn<String> get unitMode =>
+      $composableBuilder(column: $table.unitMode, builder: (column) => column);
+
+  GeneratedColumn<String> get unitLabel =>
+      $composableBuilder(column: $table.unitLabel, builder: (column) => column);
+
+  GeneratedColumn<int> get boriCount =>
+      $composableBuilder(column: $table.boriCount, builder: (column) => column);
+
+  GeneratedColumn<int> get quantityMilli => $composableBuilder(
+    column: $table.quantityMilli,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get grossWeightGrams => $composableBuilder(
+    column: $table.grossWeightGrams,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get kaatTareGrams => $composableBuilder(
+    column: $table.kaatTareGrams,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get netWeightGrams => $composableBuilder(
+    column: $table.netWeightGrams,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get ratePaisa =>
+      $composableBuilder(column: $table.ratePaisa, builder: (column) => column);
+
+  GeneratedColumn<int> get rateUnitGrams => $composableBuilder(
+    column: $table.rateUnitGrams,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get lineTotalPaisa => $composableBuilder(
+    column: $table.lineTotalPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$InvoiceItemsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $InvoiceItemsTable,
+          InvoiceItem,
+          $$InvoiceItemsTableFilterComposer,
+          $$InvoiceItemsTableOrderingComposer,
+          $$InvoiceItemsTableAnnotationComposer,
+          $$InvoiceItemsTableCreateCompanionBuilder,
+          $$InvoiceItemsTableUpdateCompanionBuilder,
+          (
+            InvoiceItem,
+            BaseReferences<_$AppDatabase, $InvoiceItemsTable, InvoiceItem>,
+          ),
+          InvoiceItem,
+          PrefetchHooks Function()
+        > {
+  $$InvoiceItemsTableTableManager(_$AppDatabase db, $InvoiceItemsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$InvoiceItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$InvoiceItemsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$InvoiceItemsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> invoiceId = const Value.absent(),
+                Value<String> commodityId = const Value.absent(),
+                Value<String?> packingId = const Value.absent(),
+                Value<String> godownId = const Value.absent(),
+                Value<String> unitMode = const Value.absent(),
+                Value<String> unitLabel = const Value.absent(),
+                Value<int> boriCount = const Value.absent(),
+                Value<int> quantityMilli = const Value.absent(),
+                Value<int> grossWeightGrams = const Value.absent(),
+                Value<int> kaatTareGrams = const Value.absent(),
+                Value<int> netWeightGrams = const Value.absent(),
+                Value<int> ratePaisa = const Value.absent(),
+                Value<int> rateUnitGrams = const Value.absent(),
+                Value<int> lineTotalPaisa = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => InvoiceItemsCompanion(
+                id: id,
+                invoiceId: invoiceId,
+                commodityId: commodityId,
+                packingId: packingId,
+                godownId: godownId,
+                unitMode: unitMode,
+                unitLabel: unitLabel,
+                boriCount: boriCount,
+                quantityMilli: quantityMilli,
+                grossWeightGrams: grossWeightGrams,
+                kaatTareGrams: kaatTareGrams,
+                netWeightGrams: netWeightGrams,
+                ratePaisa: ratePaisa,
+                rateUnitGrams: rateUnitGrams,
+                lineTotalPaisa: lineTotalPaisa,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String invoiceId,
+                required String commodityId,
+                Value<String?> packingId = const Value.absent(),
+                required String godownId,
+                Value<String> unitMode = const Value.absent(),
+                required String unitLabel,
+                Value<int> boriCount = const Value.absent(),
+                Value<int> quantityMilli = const Value.absent(),
+                required int grossWeightGrams,
+                Value<int> kaatTareGrams = const Value.absent(),
+                required int netWeightGrams,
+                required int ratePaisa,
+                Value<int> rateUnitGrams = const Value.absent(),
+                required int lineTotalPaisa,
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => InvoiceItemsCompanion.insert(
+                id: id,
+                invoiceId: invoiceId,
+                commodityId: commodityId,
+                packingId: packingId,
+                godownId: godownId,
+                unitMode: unitMode,
+                unitLabel: unitLabel,
+                boriCount: boriCount,
+                quantityMilli: quantityMilli,
+                grossWeightGrams: grossWeightGrams,
+                kaatTareGrams: kaatTareGrams,
+                netWeightGrams: netWeightGrams,
+                ratePaisa: ratePaisa,
+                rateUnitGrams: rateUnitGrams,
+                lineTotalPaisa: lineTotalPaisa,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$InvoiceItemsTable, InvoiceItem>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $InvoiceItemsTable,
+                    InvoiceItem
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$InvoiceItemsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $InvoiceItemsTable,
+      InvoiceItem,
+      $$InvoiceItemsTableFilterComposer,
+      $$InvoiceItemsTableOrderingComposer,
+      $$InvoiceItemsTableAnnotationComposer,
+      $$InvoiceItemsTableCreateCompanionBuilder,
+      $$InvoiceItemsTableUpdateCompanionBuilder,
+      (
+        InvoiceItem,
+        BaseReferences<_$AppDatabase, $InvoiceItemsTable, InvoiceItem>,
+      ),
+      InvoiceItem,
+      PrefetchHooks Function()
+    >;
+typedef $$KhataEntriesTableCreateCompanionBuilder =
+    KhataEntriesCompanion Function({
+      Value<String> id,
+      required String partyId,
+      Value<String?> invoiceId,
+      Value<String?> voucherId,
+      required String entryType,
+      Value<int> debitPaisa,
+      Value<int> creditPaisa,
+      Value<String?> paymentMethod,
+      Value<String?> description,
+      Value<DateTime> entryDate,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+typedef $$KhataEntriesTableUpdateCompanionBuilder =
+    KhataEntriesCompanion Function({
+      Value<String> id,
+      Value<String> partyId,
+      Value<String?> invoiceId,
+      Value<String?> voucherId,
+      Value<String> entryType,
+      Value<int> debitPaisa,
+      Value<int> creditPaisa,
+      Value<String?> paymentMethod,
+      Value<String?> description,
+      Value<DateTime> entryDate,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+class $$KhataEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $KhataEntriesTable> {
+  $$KhataEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get partyId => $composableBuilder(
+    column: $table.partyId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get invoiceId => $composableBuilder(
+    column: $table.invoiceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get voucherId => $composableBuilder(
+    column: $table.voucherId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entryType => $composableBuilder(
+    column: $table.entryType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get debitPaisa => $composableBuilder(
+    column: $table.debitPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get creditPaisa => $composableBuilder(
+    column: $table.creditPaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paymentMethod => $composableBuilder(
+    column: $table.paymentMethod,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get entryDate => $composableBuilder(
+    column: $table.entryDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$KhataEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $KhataEntriesTable> {
+  $$KhataEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get partyId => $composableBuilder(
+    column: $table.partyId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get invoiceId => $composableBuilder(
+    column: $table.invoiceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get voucherId => $composableBuilder(
+    column: $table.voucherId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entryType => $composableBuilder(
+    column: $table.entryType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get debitPaisa => $composableBuilder(
+    column: $table.debitPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get creditPaisa => $composableBuilder(
+    column: $table.creditPaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paymentMethod => $composableBuilder(
+    column: $table.paymentMethod,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get entryDate => $composableBuilder(
+    column: $table.entryDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$KhataEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $KhataEntriesTable> {
+  $$KhataEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get partyId =>
+      $composableBuilder(column: $table.partyId, builder: (column) => column);
+
+  GeneratedColumn<String> get invoiceId =>
+      $composableBuilder(column: $table.invoiceId, builder: (column) => column);
+
+  GeneratedColumn<String> get voucherId =>
+      $composableBuilder(column: $table.voucherId, builder: (column) => column);
+
+  GeneratedColumn<String> get entryType =>
+      $composableBuilder(column: $table.entryType, builder: (column) => column);
+
+  GeneratedColumn<int> get debitPaisa => $composableBuilder(
+    column: $table.debitPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get creditPaisa => $composableBuilder(
+    column: $table.creditPaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get paymentMethod => $composableBuilder(
+    column: $table.paymentMethod,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get description => $composableBuilder(
+    column: $table.description,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get entryDate =>
+      $composableBuilder(column: $table.entryDate, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$KhataEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $KhataEntriesTable,
+          KhataEntry,
+          $$KhataEntriesTableFilterComposer,
+          $$KhataEntriesTableOrderingComposer,
+          $$KhataEntriesTableAnnotationComposer,
+          $$KhataEntriesTableCreateCompanionBuilder,
+          $$KhataEntriesTableUpdateCompanionBuilder,
+          (
+            KhataEntry,
+            BaseReferences<_$AppDatabase, $KhataEntriesTable, KhataEntry>,
+          ),
+          KhataEntry,
+          PrefetchHooks Function()
+        > {
+  $$KhataEntriesTableTableManager(_$AppDatabase db, $KhataEntriesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$KhataEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$KhataEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$KhataEntriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> partyId = const Value.absent(),
+                Value<String?> invoiceId = const Value.absent(),
+                Value<String?> voucherId = const Value.absent(),
+                Value<String> entryType = const Value.absent(),
+                Value<int> debitPaisa = const Value.absent(),
+                Value<int> creditPaisa = const Value.absent(),
+                Value<String?> paymentMethod = const Value.absent(),
+                Value<String?> description = const Value.absent(),
+                Value<DateTime> entryDate = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => KhataEntriesCompanion(
+                id: id,
+                partyId: partyId,
+                invoiceId: invoiceId,
+                voucherId: voucherId,
+                entryType: entryType,
+                debitPaisa: debitPaisa,
+                creditPaisa: creditPaisa,
+                paymentMethod: paymentMethod,
+                description: description,
+                entryDate: entryDate,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String partyId,
+                Value<String?> invoiceId = const Value.absent(),
+                Value<String?> voucherId = const Value.absent(),
+                required String entryType,
+                Value<int> debitPaisa = const Value.absent(),
+                Value<int> creditPaisa = const Value.absent(),
+                Value<String?> paymentMethod = const Value.absent(),
+                Value<String?> description = const Value.absent(),
+                Value<DateTime> entryDate = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => KhataEntriesCompanion.insert(
+                id: id,
+                partyId: partyId,
+                invoiceId: invoiceId,
+                voucherId: voucherId,
+                entryType: entryType,
+                debitPaisa: debitPaisa,
+                creditPaisa: creditPaisa,
+                paymentMethod: paymentMethod,
+                description: description,
+                entryDate: entryDate,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$KhataEntriesTable, KhataEntry>(table),
+                  BaseReferences<_$AppDatabase, $KhataEntriesTable, KhataEntry>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$KhataEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $KhataEntriesTable,
+      KhataEntry,
+      $$KhataEntriesTableFilterComposer,
+      $$KhataEntriesTableOrderingComposer,
+      $$KhataEntriesTableAnnotationComposer,
+      $$KhataEntriesTableCreateCompanionBuilder,
+      $$KhataEntriesTableUpdateCompanionBuilder,
+      (
+        KhataEntry,
+        BaseReferences<_$AppDatabase, $KhataEntriesTable, KhataEntry>,
+      ),
+      KhataEntry,
+      PrefetchHooks Function()
+    >;
+typedef $$BardanaMovementsTableCreateCompanionBuilder =
+    BardanaMovementsCompanion Function({
+      Value<String> id,
+      required String partyId,
+      Value<String?> godownId,
+      Value<String?> invoiceId,
+      Value<String?> commodityId,
+      Value<String?> packingId,
+      required String bardanaType,
+      required int quantityDelta,
+      required String movementType,
+      Value<int> unitValuePaisa,
+      Value<String?> notes,
+      Value<DateTime> occurredAt,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+typedef $$BardanaMovementsTableUpdateCompanionBuilder =
+    BardanaMovementsCompanion Function({
+      Value<String> id,
+      Value<String> partyId,
+      Value<String?> godownId,
+      Value<String?> invoiceId,
+      Value<String?> commodityId,
+      Value<String?> packingId,
+      Value<String> bardanaType,
+      Value<int> quantityDelta,
+      Value<String> movementType,
+      Value<int> unitValuePaisa,
+      Value<String?> notes,
+      Value<DateTime> occurredAt,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+class $$BardanaMovementsTableFilterComposer
+    extends Composer<_$AppDatabase, $BardanaMovementsTable> {
+  $$BardanaMovementsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get partyId => $composableBuilder(
+    column: $table.partyId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get godownId => $composableBuilder(
+    column: $table.godownId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get invoiceId => $composableBuilder(
+    column: $table.invoiceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get commodityId => $composableBuilder(
+    column: $table.commodityId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get packingId => $composableBuilder(
+    column: $table.packingId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get bardanaType => $composableBuilder(
+    column: $table.bardanaType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get quantityDelta => $composableBuilder(
+    column: $table.quantityDelta,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get movementType => $composableBuilder(
+    column: $table.movementType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get unitValuePaisa => $composableBuilder(
+    column: $table.unitValuePaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get occurredAt => $composableBuilder(
+    column: $table.occurredAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$BardanaMovementsTableOrderingComposer
+    extends Composer<_$AppDatabase, $BardanaMovementsTable> {
+  $$BardanaMovementsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get partyId => $composableBuilder(
+    column: $table.partyId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get godownId => $composableBuilder(
+    column: $table.godownId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get invoiceId => $composableBuilder(
+    column: $table.invoiceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get commodityId => $composableBuilder(
+    column: $table.commodityId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get packingId => $composableBuilder(
+    column: $table.packingId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get bardanaType => $composableBuilder(
+    column: $table.bardanaType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get quantityDelta => $composableBuilder(
+    column: $table.quantityDelta,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get movementType => $composableBuilder(
+    column: $table.movementType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get unitValuePaisa => $composableBuilder(
+    column: $table.unitValuePaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get occurredAt => $composableBuilder(
+    column: $table.occurredAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$BardanaMovementsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $BardanaMovementsTable> {
+  $$BardanaMovementsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get partyId =>
+      $composableBuilder(column: $table.partyId, builder: (column) => column);
+
+  GeneratedColumn<String> get godownId =>
+      $composableBuilder(column: $table.godownId, builder: (column) => column);
+
+  GeneratedColumn<String> get invoiceId =>
+      $composableBuilder(column: $table.invoiceId, builder: (column) => column);
+
+  GeneratedColumn<String> get commodityId => $composableBuilder(
+    column: $table.commodityId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get packingId =>
+      $composableBuilder(column: $table.packingId, builder: (column) => column);
+
+  GeneratedColumn<String> get bardanaType => $composableBuilder(
+    column: $table.bardanaType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get quantityDelta => $composableBuilder(
+    column: $table.quantityDelta,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get movementType => $composableBuilder(
+    column: $table.movementType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get unitValuePaisa => $composableBuilder(
+    column: $table.unitValuePaisa,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get occurredAt => $composableBuilder(
+    column: $table.occurredAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$BardanaMovementsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $BardanaMovementsTable,
+          BardanaMovement,
+          $$BardanaMovementsTableFilterComposer,
+          $$BardanaMovementsTableOrderingComposer,
+          $$BardanaMovementsTableAnnotationComposer,
+          $$BardanaMovementsTableCreateCompanionBuilder,
+          $$BardanaMovementsTableUpdateCompanionBuilder,
+          (
+            BardanaMovement,
+            BaseReferences<
+              _$AppDatabase,
+              $BardanaMovementsTable,
+              BardanaMovement
+            >,
+          ),
+          BardanaMovement,
+          PrefetchHooks Function()
+        > {
+  $$BardanaMovementsTableTableManager(
+    _$AppDatabase db,
+    $BardanaMovementsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BardanaMovementsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$BardanaMovementsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$BardanaMovementsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> partyId = const Value.absent(),
+                Value<String?> godownId = const Value.absent(),
+                Value<String?> invoiceId = const Value.absent(),
+                Value<String?> commodityId = const Value.absent(),
+                Value<String?> packingId = const Value.absent(),
+                Value<String> bardanaType = const Value.absent(),
+                Value<int> quantityDelta = const Value.absent(),
+                Value<String> movementType = const Value.absent(),
+                Value<int> unitValuePaisa = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<DateTime> occurredAt = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => BardanaMovementsCompanion(
+                id: id,
+                partyId: partyId,
+                godownId: godownId,
+                invoiceId: invoiceId,
+                commodityId: commodityId,
+                packingId: packingId,
+                bardanaType: bardanaType,
+                quantityDelta: quantityDelta,
+                movementType: movementType,
+                unitValuePaisa: unitValuePaisa,
+                notes: notes,
+                occurredAt: occurredAt,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String partyId,
+                Value<String?> godownId = const Value.absent(),
+                Value<String?> invoiceId = const Value.absent(),
+                Value<String?> commodityId = const Value.absent(),
+                Value<String?> packingId = const Value.absent(),
+                required String bardanaType,
+                required int quantityDelta,
+                required String movementType,
+                Value<int> unitValuePaisa = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<DateTime> occurredAt = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => BardanaMovementsCompanion.insert(
+                id: id,
+                partyId: partyId,
+                godownId: godownId,
+                invoiceId: invoiceId,
+                commodityId: commodityId,
+                packingId: packingId,
+                bardanaType: bardanaType,
+                quantityDelta: quantityDelta,
+                movementType: movementType,
+                unitValuePaisa: unitValuePaisa,
+                notes: notes,
+                occurredAt: occurredAt,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$BardanaMovementsTable, BardanaMovement>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $BardanaMovementsTable,
+                    BardanaMovement
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$BardanaMovementsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $BardanaMovementsTable,
+      BardanaMovement,
+      $$BardanaMovementsTableFilterComposer,
+      $$BardanaMovementsTableOrderingComposer,
+      $$BardanaMovementsTableAnnotationComposer,
+      $$BardanaMovementsTableCreateCompanionBuilder,
+      $$BardanaMovementsTableUpdateCompanionBuilder,
+      (
+        BardanaMovement,
+        BaseReferences<_$AppDatabase, $BardanaMovementsTable, BardanaMovement>,
+      ),
+      BardanaMovement,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -8606,4 +13765,12 @@ class $AppDatabaseManager {
       $$StockMovementsTableTableManager(_db, _db.stockMovements);
   $$LedgerEntriesTableTableManager get ledgerEntries =>
       $$LedgerEntriesTableTableManager(_db, _db.ledgerEntries);
+  $$InvoicesTableTableManager get invoices =>
+      $$InvoicesTableTableManager(_db, _db.invoices);
+  $$InvoiceItemsTableTableManager get invoiceItems =>
+      $$InvoiceItemsTableTableManager(_db, _db.invoiceItems);
+  $$KhataEntriesTableTableManager get khataEntries =>
+      $$KhataEntriesTableTableManager(_db, _db.khataEntries);
+  $$BardanaMovementsTableTableManager get bardanaMovements =>
+      $$BardanaMovementsTableTableManager(_db, _db.bardanaMovements);
 }

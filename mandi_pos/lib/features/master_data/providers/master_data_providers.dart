@@ -590,6 +590,20 @@ class MasterDataController {
         );
       }
 
+      final hasKhata = await (_db.select(_db.khataEntries)
+            ..where((k) => k.partyId.equals(id))
+            ..limit(1))
+          .get();
+      final hasInvoices = await (_db.select(_db.invoices)
+            ..where((i) => i.partyId.equals(id))
+            ..limit(1))
+          .get();
+      if (hasKhata.isNotEmpty || hasInvoices.isNotEmpty) {
+        throw StateError(
+          'Party has POS invoices or khata entries. Deactivate it instead.',
+        );
+      }
+
       await (_db.delete(_db.parties)..where((p) => p.id.equals(id))).go();
     });
   }

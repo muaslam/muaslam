@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mandi_pos/core/database/app_database.dart';
 
 void main() {
-  test('powerSyncSchema defines all eight synced tables', () {
+  test('powerSyncSchema defines all twelve synced tables', () {
     final tableNames = powerSyncSchema.tables.map((t) => t.name).toSet();
     expect(
       tableNames,
@@ -15,6 +15,10 @@ void main() {
         'voucher_items',
         'stock_movements',
         'ledger_entries',
+        'invoices',
+        'invoice_items',
+        'khata_entries',
+        'bardana_movements',
       ]),
     );
   });

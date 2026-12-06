@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'app_shell.dart';
 import 'core/database/app_database.dart';
 import 'core/database/database_providers.dart';
-import 'features/master_data/presentation/master_data_shell.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -32,7 +32,7 @@ class MandiPosApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1B5E20)),
         useMaterial3: true,
       ),
-      home: const MasterDataShell(),
+      home: const MandiHomeShell(),
     );
   }
 }
