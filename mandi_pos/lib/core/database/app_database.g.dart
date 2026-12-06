@@ -1964,6 +1964,770 @@ class CommoditiesCompanion extends UpdateCompanion<Commodity> {
   }
 }
 
+class $ProductPackingsTable extends ProductPackings
+    with TableInfo<$ProductPackingsTable, ProductPacking> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ProductPackingsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: generateUuidV7,
+  );
+  static const VerificationMeta _commodityIdMeta = const VerificationMeta(
+    'commodityId',
+  );
+  @override
+  late final GeneratedColumn<String> commodityId = GeneratedColumn<String>(
+    'commodity_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _unitNameMeta = const VerificationMeta(
+    'unitName',
+  );
+  @override
+  late final GeneratedColumn<String> unitName = GeneratedColumn<String>(
+    'unit_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _urduUnitNameMeta = const VerificationMeta(
+    'urduUnitName',
+  );
+  @override
+  late final GeneratedColumn<String> urduUnitName = GeneratedColumn<String>(
+    'urdu_unit_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _unitCodeMeta = const VerificationMeta(
+    'unitCode',
+  );
+  @override
+  late final GeneratedColumn<String> unitCode = GeneratedColumn<String>(
+    'unit_code',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('custom'),
+  );
+  static const VerificationMeta _weightGramsMeta = const VerificationMeta(
+    'weightGrams',
+  );
+  @override
+  late final GeneratedColumn<int> weightGrams = GeneratedColumn<int>(
+    'weight_grams',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _tareGramsMeta = const VerificationMeta(
+    'tareGrams',
+  );
+  @override
+  late final GeneratedColumn<int> tareGrams = GeneratedColumn<int>(
+    'tare_grams',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _ratePaisaMeta = const VerificationMeta(
+    'ratePaisa',
+  );
+  @override
+  late final GeneratedColumn<int> ratePaisa = GeneratedColumn<int>(
+    'rate_paisa',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _isDefaultMeta = const VerificationMeta(
+    'isDefault',
+  );
+  @override
+  late final GeneratedColumn<bool> isDefault = GeneratedColumn<bool>(
+    'is_default',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_default" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _sortOrderMeta = const VerificationMeta(
+    'sortOrder',
+  );
+  @override
+  late final GeneratedColumn<int> sortOrder = GeneratedColumn<int>(
+    'sort_order',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _isActiveMeta = const VerificationMeta(
+    'isActive',
+  );
+  @override
+  late final GeneratedColumn<bool> isActive = GeneratedColumn<bool>(
+    'is_active',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_active" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: DateTime.now,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: DateTime.now,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    commodityId,
+    unitName,
+    urduUnitName,
+    unitCode,
+    weightGrams,
+    tareGrams,
+    ratePaisa,
+    isDefault,
+    sortOrder,
+    isActive,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'product_packings';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ProductPacking> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('commodity_id')) {
+      context.handle(
+        _commodityIdMeta,
+        commodityId.isAcceptableOrUnknown(
+          data['commodity_id']!,
+          _commodityIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_commodityIdMeta);
+    }
+    if (data.containsKey('unit_name')) {
+      context.handle(
+        _unitNameMeta,
+        unitName.isAcceptableOrUnknown(data['unit_name']!, _unitNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_unitNameMeta);
+    }
+    if (data.containsKey('urdu_unit_name')) {
+      context.handle(
+        _urduUnitNameMeta,
+        urduUnitName.isAcceptableOrUnknown(
+          data['urdu_unit_name']!,
+          _urduUnitNameMeta,
+        ),
+      );
+    }
+    if (data.containsKey('unit_code')) {
+      context.handle(
+        _unitCodeMeta,
+        unitCode.isAcceptableOrUnknown(data['unit_code']!, _unitCodeMeta),
+      );
+    }
+    if (data.containsKey('weight_grams')) {
+      context.handle(
+        _weightGramsMeta,
+        weightGrams.isAcceptableOrUnknown(
+          data['weight_grams']!,
+          _weightGramsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_weightGramsMeta);
+    }
+    if (data.containsKey('tare_grams')) {
+      context.handle(
+        _tareGramsMeta,
+        tareGrams.isAcceptableOrUnknown(data['tare_grams']!, _tareGramsMeta),
+      );
+    }
+    if (data.containsKey('rate_paisa')) {
+      context.handle(
+        _ratePaisaMeta,
+        ratePaisa.isAcceptableOrUnknown(data['rate_paisa']!, _ratePaisaMeta),
+      );
+    }
+    if (data.containsKey('is_default')) {
+      context.handle(
+        _isDefaultMeta,
+        isDefault.isAcceptableOrUnknown(data['is_default']!, _isDefaultMeta),
+      );
+    }
+    if (data.containsKey('sort_order')) {
+      context.handle(
+        _sortOrderMeta,
+        sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
+      );
+    }
+    if (data.containsKey('is_active')) {
+      context.handle(
+        _isActiveMeta,
+        isActive.isAcceptableOrUnknown(data['is_active']!, _isActiveMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ProductPacking map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ProductPacking(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      commodityId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}commodity_id'],
+      )!,
+      unitName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}unit_name'],
+      )!,
+      urduUnitName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}urdu_unit_name'],
+      ),
+      unitCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}unit_code'],
+      )!,
+      weightGrams: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}weight_grams'],
+      )!,
+      tareGrams: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}tare_grams'],
+      )!,
+      ratePaisa: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}rate_paisa'],
+      )!,
+      isDefault: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_default'],
+      )!,
+      sortOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_order'],
+      )!,
+      isActive: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_active'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ProductPackingsTable createAlias(String alias) {
+    return $ProductPackingsTable(attachedDatabase, alias);
+  }
+}
+
+class ProductPacking extends DataClass implements Insertable<ProductPacking> {
+  final String id;
+  final String commodityId;
+  final String unitName;
+  final String? urduUnitName;
+
+  /// `'bori'`, `'katta'`, `'mun'`, `'kg'`, or `'custom'`.
+  final String unitCode;
+
+  /// Weight of one unit in integer grams (e.g. `100000` for 100kg Bori).
+  final int weightGrams;
+
+  /// Empty bag tare weight per unit in integer grams.
+  final int tareGrams;
+
+  /// Default rate per packing unit in integer paisa (`0` = derive from Mun).
+  final int ratePaisa;
+  final bool isDefault;
+  final int sortOrder;
+  final bool isActive;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const ProductPacking({
+    required this.id,
+    required this.commodityId,
+    required this.unitName,
+    this.urduUnitName,
+    required this.unitCode,
+    required this.weightGrams,
+    required this.tareGrams,
+    required this.ratePaisa,
+    required this.isDefault,
+    required this.sortOrder,
+    required this.isActive,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['commodity_id'] = Variable<String>(commodityId);
+    map['unit_name'] = Variable<String>(unitName);
+    if (!nullToAbsent || urduUnitName != null) {
+      map['urdu_unit_name'] = Variable<String>(urduUnitName);
+    }
+    map['unit_code'] = Variable<String>(unitCode);
+    map['weight_grams'] = Variable<int>(weightGrams);
+    map['tare_grams'] = Variable<int>(tareGrams);
+    map['rate_paisa'] = Variable<int>(ratePaisa);
+    map['is_default'] = Variable<bool>(isDefault);
+    map['sort_order'] = Variable<int>(sortOrder);
+    map['is_active'] = Variable<bool>(isActive);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  ProductPackingsCompanion toCompanion(bool nullToAbsent) {
+    return ProductPackingsCompanion(
+      id: Value(id),
+      commodityId: Value(commodityId),
+      unitName: Value(unitName),
+      urduUnitName: urduUnitName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(urduUnitName),
+      unitCode: Value(unitCode),
+      weightGrams: Value(weightGrams),
+      tareGrams: Value(tareGrams),
+      ratePaisa: Value(ratePaisa),
+      isDefault: Value(isDefault),
+      sortOrder: Value(sortOrder),
+      isActive: Value(isActive),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory ProductPacking.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ProductPacking(
+      id: serializer.fromJson<String>(json['id']),
+      commodityId: serializer.fromJson<String>(json['commodityId']),
+      unitName: serializer.fromJson<String>(json['unitName']),
+      urduUnitName: serializer.fromJson<String?>(json['urduUnitName']),
+      unitCode: serializer.fromJson<String>(json['unitCode']),
+      weightGrams: serializer.fromJson<int>(json['weightGrams']),
+      tareGrams: serializer.fromJson<int>(json['tareGrams']),
+      ratePaisa: serializer.fromJson<int>(json['ratePaisa']),
+      isDefault: serializer.fromJson<bool>(json['isDefault']),
+      sortOrder: serializer.fromJson<int>(json['sortOrder']),
+      isActive: serializer.fromJson<bool>(json['isActive']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'commodityId': serializer.toJson<String>(commodityId),
+      'unitName': serializer.toJson<String>(unitName),
+      'urduUnitName': serializer.toJson<String?>(urduUnitName),
+      'unitCode': serializer.toJson<String>(unitCode),
+      'weightGrams': serializer.toJson<int>(weightGrams),
+      'tareGrams': serializer.toJson<int>(tareGrams),
+      'ratePaisa': serializer.toJson<int>(ratePaisa),
+      'isDefault': serializer.toJson<bool>(isDefault),
+      'sortOrder': serializer.toJson<int>(sortOrder),
+      'isActive': serializer.toJson<bool>(isActive),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  ProductPacking copyWith({
+    String? id,
+    String? commodityId,
+    String? unitName,
+    Value<String?> urduUnitName = const Value.absent(),
+    String? unitCode,
+    int? weightGrams,
+    int? tareGrams,
+    int? ratePaisa,
+    bool? isDefault,
+    int? sortOrder,
+    bool? isActive,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => ProductPacking(
+    id: id ?? this.id,
+    commodityId: commodityId ?? this.commodityId,
+    unitName: unitName ?? this.unitName,
+    urduUnitName: urduUnitName.present ? urduUnitName.value : this.urduUnitName,
+    unitCode: unitCode ?? this.unitCode,
+    weightGrams: weightGrams ?? this.weightGrams,
+    tareGrams: tareGrams ?? this.tareGrams,
+    ratePaisa: ratePaisa ?? this.ratePaisa,
+    isDefault: isDefault ?? this.isDefault,
+    sortOrder: sortOrder ?? this.sortOrder,
+    isActive: isActive ?? this.isActive,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  ProductPacking copyWithCompanion(ProductPackingsCompanion data) {
+    return ProductPacking(
+      id: data.id.present ? data.id.value : this.id,
+      commodityId: data.commodityId.present
+          ? data.commodityId.value
+          : this.commodityId,
+      unitName: data.unitName.present ? data.unitName.value : this.unitName,
+      urduUnitName: data.urduUnitName.present
+          ? data.urduUnitName.value
+          : this.urduUnitName,
+      unitCode: data.unitCode.present ? data.unitCode.value : this.unitCode,
+      weightGrams: data.weightGrams.present
+          ? data.weightGrams.value
+          : this.weightGrams,
+      tareGrams: data.tareGrams.present ? data.tareGrams.value : this.tareGrams,
+      ratePaisa: data.ratePaisa.present ? data.ratePaisa.value : this.ratePaisa,
+      isDefault: data.isDefault.present ? data.isDefault.value : this.isDefault,
+      sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
+      isActive: data.isActive.present ? data.isActive.value : this.isActive,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProductPacking(')
+          ..write('id: $id, ')
+          ..write('commodityId: $commodityId, ')
+          ..write('unitName: $unitName, ')
+          ..write('urduUnitName: $urduUnitName, ')
+          ..write('unitCode: $unitCode, ')
+          ..write('weightGrams: $weightGrams, ')
+          ..write('tareGrams: $tareGrams, ')
+          ..write('ratePaisa: $ratePaisa, ')
+          ..write('isDefault: $isDefault, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('isActive: $isActive, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    commodityId,
+    unitName,
+    urduUnitName,
+    unitCode,
+    weightGrams,
+    tareGrams,
+    ratePaisa,
+    isDefault,
+    sortOrder,
+    isActive,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ProductPacking &&
+          other.id == this.id &&
+          other.commodityId == this.commodityId &&
+          other.unitName == this.unitName &&
+          other.urduUnitName == this.urduUnitName &&
+          other.unitCode == this.unitCode &&
+          other.weightGrams == this.weightGrams &&
+          other.tareGrams == this.tareGrams &&
+          other.ratePaisa == this.ratePaisa &&
+          other.isDefault == this.isDefault &&
+          other.sortOrder == this.sortOrder &&
+          other.isActive == this.isActive &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class ProductPackingsCompanion extends UpdateCompanion<ProductPacking> {
+  final Value<String> id;
+  final Value<String> commodityId;
+  final Value<String> unitName;
+  final Value<String?> urduUnitName;
+  final Value<String> unitCode;
+  final Value<int> weightGrams;
+  final Value<int> tareGrams;
+  final Value<int> ratePaisa;
+  final Value<bool> isDefault;
+  final Value<int> sortOrder;
+  final Value<bool> isActive;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const ProductPackingsCompanion({
+    this.id = const Value.absent(),
+    this.commodityId = const Value.absent(),
+    this.unitName = const Value.absent(),
+    this.urduUnitName = const Value.absent(),
+    this.unitCode = const Value.absent(),
+    this.weightGrams = const Value.absent(),
+    this.tareGrams = const Value.absent(),
+    this.ratePaisa = const Value.absent(),
+    this.isDefault = const Value.absent(),
+    this.sortOrder = const Value.absent(),
+    this.isActive = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ProductPackingsCompanion.insert({
+    this.id = const Value.absent(),
+    required String commodityId,
+    required String unitName,
+    this.urduUnitName = const Value.absent(),
+    this.unitCode = const Value.absent(),
+    required int weightGrams,
+    this.tareGrams = const Value.absent(),
+    this.ratePaisa = const Value.absent(),
+    this.isDefault = const Value.absent(),
+    this.sortOrder = const Value.absent(),
+    this.isActive = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : commodityId = Value(commodityId),
+       unitName = Value(unitName),
+       weightGrams = Value(weightGrams);
+  static Insertable<ProductPacking> custom({
+    Expression<String>? id,
+    Expression<String>? commodityId,
+    Expression<String>? unitName,
+    Expression<String>? urduUnitName,
+    Expression<String>? unitCode,
+    Expression<int>? weightGrams,
+    Expression<int>? tareGrams,
+    Expression<int>? ratePaisa,
+    Expression<bool>? isDefault,
+    Expression<int>? sortOrder,
+    Expression<bool>? isActive,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (commodityId != null) 'commodity_id': commodityId,
+      if (unitName != null) 'unit_name': unitName,
+      if (urduUnitName != null) 'urdu_unit_name': urduUnitName,
+      if (unitCode != null) 'unit_code': unitCode,
+      if (weightGrams != null) 'weight_grams': weightGrams,
+      if (tareGrams != null) 'tare_grams': tareGrams,
+      if (ratePaisa != null) 'rate_paisa': ratePaisa,
+      if (isDefault != null) 'is_default': isDefault,
+      if (sortOrder != null) 'sort_order': sortOrder,
+      if (isActive != null) 'is_active': isActive,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ProductPackingsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? commodityId,
+    Value<String>? unitName,
+    Value<String?>? urduUnitName,
+    Value<String>? unitCode,
+    Value<int>? weightGrams,
+    Value<int>? tareGrams,
+    Value<int>? ratePaisa,
+    Value<bool>? isDefault,
+    Value<int>? sortOrder,
+    Value<bool>? isActive,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return ProductPackingsCompanion(
+      id: id ?? this.id,
+      commodityId: commodityId ?? this.commodityId,
+      unitName: unitName ?? this.unitName,
+      urduUnitName: urduUnitName ?? this.urduUnitName,
+      unitCode: unitCode ?? this.unitCode,
+      weightGrams: weightGrams ?? this.weightGrams,
+      tareGrams: tareGrams ?? this.tareGrams,
+      ratePaisa: ratePaisa ?? this.ratePaisa,
+      isDefault: isDefault ?? this.isDefault,
+      sortOrder: sortOrder ?? this.sortOrder,
+      isActive: isActive ?? this.isActive,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (commodityId.present) {
+      map['commodity_id'] = Variable<String>(commodityId.value);
+    }
+    if (unitName.present) {
+      map['unit_name'] = Variable<String>(unitName.value);
+    }
+    if (urduUnitName.present) {
+      map['urdu_unit_name'] = Variable<String>(urduUnitName.value);
+    }
+    if (unitCode.present) {
+      map['unit_code'] = Variable<String>(unitCode.value);
+    }
+    if (weightGrams.present) {
+      map['weight_grams'] = Variable<int>(weightGrams.value);
+    }
+    if (tareGrams.present) {
+      map['tare_grams'] = Variable<int>(tareGrams.value);
+    }
+    if (ratePaisa.present) {
+      map['rate_paisa'] = Variable<int>(ratePaisa.value);
+    }
+    if (isDefault.present) {
+      map['is_default'] = Variable<bool>(isDefault.value);
+    }
+    if (sortOrder.present) {
+      map['sort_order'] = Variable<int>(sortOrder.value);
+    }
+    if (isActive.present) {
+      map['is_active'] = Variable<bool>(isActive.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProductPackingsCompanion(')
+          ..write('id: $id, ')
+          ..write('commodityId: $commodityId, ')
+          ..write('unitName: $unitName, ')
+          ..write('urduUnitName: $urduUnitName, ')
+          ..write('unitCode: $unitCode, ')
+          ..write('weightGrams: $weightGrams, ')
+          ..write('tareGrams: $tareGrams, ')
+          ..write('ratePaisa: $ratePaisa, ')
+          ..write('isDefault: $isDefault, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('isActive: $isActive, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $VouchersTable extends Vouchers with TableInfo<$VouchersTable, Voucher> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -5012,6 +5776,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $PartiesTable parties = $PartiesTable(this);
   late final $GodownsTable godowns = $GodownsTable(this);
   late final $CommoditiesTable commodities = $CommoditiesTable(this);
+  late final $ProductPackingsTable productPackings = $ProductPackingsTable(
+    this,
+  );
   late final $VouchersTable vouchers = $VouchersTable(this);
   late final $VoucherItemsTable voucherItems = $VoucherItemsTable(this);
   late final $StockMovementsTable stockMovements = $StockMovementsTable(this);
@@ -5024,6 +5791,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     parties,
     godowns,
     commodities,
+    productPackings,
     vouchers,
     voucherItems,
     stockMovements,
@@ -5976,6 +6744,379 @@ typedef $$CommoditiesTableProcessedTableManager =
       $$CommoditiesTableUpdateCompanionBuilder,
       (Commodity, BaseReferences<_$AppDatabase, $CommoditiesTable, Commodity>),
       Commodity,
+      PrefetchHooks Function()
+    >;
+typedef $$ProductPackingsTableCreateCompanionBuilder =
+    ProductPackingsCompanion Function({
+      Value<String> id,
+      required String commodityId,
+      required String unitName,
+      Value<String?> urduUnitName,
+      Value<String> unitCode,
+      required int weightGrams,
+      Value<int> tareGrams,
+      Value<int> ratePaisa,
+      Value<bool> isDefault,
+      Value<int> sortOrder,
+      Value<bool> isActive,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+typedef $$ProductPackingsTableUpdateCompanionBuilder =
+    ProductPackingsCompanion Function({
+      Value<String> id,
+      Value<String> commodityId,
+      Value<String> unitName,
+      Value<String?> urduUnitName,
+      Value<String> unitCode,
+      Value<int> weightGrams,
+      Value<int> tareGrams,
+      Value<int> ratePaisa,
+      Value<bool> isDefault,
+      Value<int> sortOrder,
+      Value<bool> isActive,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$ProductPackingsTableFilterComposer
+    extends Composer<_$AppDatabase, $ProductPackingsTable> {
+  $$ProductPackingsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get commodityId => $composableBuilder(
+    column: $table.commodityId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get unitName => $composableBuilder(
+    column: $table.unitName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get urduUnitName => $composableBuilder(
+    column: $table.urduUnitName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get unitCode => $composableBuilder(
+    column: $table.unitCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get weightGrams => $composableBuilder(
+    column: $table.weightGrams,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get tareGrams => $composableBuilder(
+    column: $table.tareGrams,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get ratePaisa => $composableBuilder(
+    column: $table.ratePaisa,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDefault => $composableBuilder(
+    column: $table.isDefault,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isActive => $composableBuilder(
+    column: $table.isActive,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ProductPackingsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ProductPackingsTable> {
+  $$ProductPackingsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get commodityId => $composableBuilder(
+    column: $table.commodityId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get unitName => $composableBuilder(
+    column: $table.unitName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get urduUnitName => $composableBuilder(
+    column: $table.urduUnitName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get unitCode => $composableBuilder(
+    column: $table.unitCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get weightGrams => $composableBuilder(
+    column: $table.weightGrams,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get tareGrams => $composableBuilder(
+    column: $table.tareGrams,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get ratePaisa => $composableBuilder(
+    column: $table.ratePaisa,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDefault => $composableBuilder(
+    column: $table.isDefault,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isActive => $composableBuilder(
+    column: $table.isActive,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ProductPackingsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ProductPackingsTable> {
+  $$ProductPackingsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get commodityId => $composableBuilder(
+    column: $table.commodityId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get unitName =>
+      $composableBuilder(column: $table.unitName, builder: (column) => column);
+
+  GeneratedColumn<String> get urduUnitName => $composableBuilder(
+    column: $table.urduUnitName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get unitCode =>
+      $composableBuilder(column: $table.unitCode, builder: (column) => column);
+
+  GeneratedColumn<int> get weightGrams => $composableBuilder(
+    column: $table.weightGrams,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get tareGrams =>
+      $composableBuilder(column: $table.tareGrams, builder: (column) => column);
+
+  GeneratedColumn<int> get ratePaisa =>
+      $composableBuilder(column: $table.ratePaisa, builder: (column) => column);
+
+  GeneratedColumn<bool> get isDefault =>
+      $composableBuilder(column: $table.isDefault, builder: (column) => column);
+
+  GeneratedColumn<int> get sortOrder =>
+      $composableBuilder(column: $table.sortOrder, builder: (column) => column);
+
+  GeneratedColumn<bool> get isActive =>
+      $composableBuilder(column: $table.isActive, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$ProductPackingsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ProductPackingsTable,
+          ProductPacking,
+          $$ProductPackingsTableFilterComposer,
+          $$ProductPackingsTableOrderingComposer,
+          $$ProductPackingsTableAnnotationComposer,
+          $$ProductPackingsTableCreateCompanionBuilder,
+          $$ProductPackingsTableUpdateCompanionBuilder,
+          (
+            ProductPacking,
+            BaseReferences<
+              _$AppDatabase,
+              $ProductPackingsTable,
+              ProductPacking
+            >,
+          ),
+          ProductPacking,
+          PrefetchHooks Function()
+        > {
+  $$ProductPackingsTableTableManager(
+    _$AppDatabase db,
+    $ProductPackingsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ProductPackingsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ProductPackingsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ProductPackingsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> commodityId = const Value.absent(),
+                Value<String> unitName = const Value.absent(),
+                Value<String?> urduUnitName = const Value.absent(),
+                Value<String> unitCode = const Value.absent(),
+                Value<int> weightGrams = const Value.absent(),
+                Value<int> tareGrams = const Value.absent(),
+                Value<int> ratePaisa = const Value.absent(),
+                Value<bool> isDefault = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
+                Value<bool> isActive = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ProductPackingsCompanion(
+                id: id,
+                commodityId: commodityId,
+                unitName: unitName,
+                urduUnitName: urduUnitName,
+                unitCode: unitCode,
+                weightGrams: weightGrams,
+                tareGrams: tareGrams,
+                ratePaisa: ratePaisa,
+                isDefault: isDefault,
+                sortOrder: sortOrder,
+                isActive: isActive,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                required String commodityId,
+                required String unitName,
+                Value<String?> urduUnitName = const Value.absent(),
+                Value<String> unitCode = const Value.absent(),
+                required int weightGrams,
+                Value<int> tareGrams = const Value.absent(),
+                Value<int> ratePaisa = const Value.absent(),
+                Value<bool> isDefault = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
+                Value<bool> isActive = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ProductPackingsCompanion.insert(
+                id: id,
+                commodityId: commodityId,
+                unitName: unitName,
+                urduUnitName: urduUnitName,
+                unitCode: unitCode,
+                weightGrams: weightGrams,
+                tareGrams: tareGrams,
+                ratePaisa: ratePaisa,
+                isDefault: isDefault,
+                sortOrder: sortOrder,
+                isActive: isActive,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ProductPackingsTable, ProductPacking>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ProductPackingsTable,
+                    ProductPacking
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ProductPackingsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ProductPackingsTable,
+      ProductPacking,
+      $$ProductPackingsTableFilterComposer,
+      $$ProductPackingsTableOrderingComposer,
+      $$ProductPackingsTableAnnotationComposer,
+      $$ProductPackingsTableCreateCompanionBuilder,
+      $$ProductPackingsTableUpdateCompanionBuilder,
+      (
+        ProductPacking,
+        BaseReferences<_$AppDatabase, $ProductPackingsTable, ProductPacking>,
+      ),
+      ProductPacking,
       PrefetchHooks Function()
     >;
 typedef $$VouchersTableCreateCompanionBuilder = VouchersCompanion Function({
@@ -7455,6 +8596,8 @@ class $AppDatabaseManager {
       $$GodownsTableTableManager(_db, _db.godowns);
   $$CommoditiesTableTableManager get commodities =>
       $$CommoditiesTableTableManager(_db, _db.commodities);
+  $$ProductPackingsTableTableManager get productPackings =>
+      $$ProductPackingsTableTableManager(_db, _db.productPackings);
   $$VouchersTableTableManager get vouchers =>
       $$VouchersTableTableManager(_db, _db.vouchers);
   $$VoucherItemsTableTableManager get voucherItems =>

@@ -110,6 +110,40 @@ class Commodities extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+/// Multi-unit packing definitions for a commodity/product (e.g. 100kg Bori,
+/// 50kg Katta, 40kg Mun, 1kg Retail).
+@DataClassName('ProductPacking')
+class ProductPackings extends Table {
+  @override
+  String get tableName => 'product_packings';
+
+  TextColumn get id => text().clientDefault(generateUuidV7)();
+  TextColumn get commodityId => text()();
+  TextColumn get unitName => text()();
+  TextColumn get urduUnitName => text().nullable()();
+
+  /// `'bori'`, `'katta'`, `'mun'`, `'kg'`, or `'custom'`.
+  TextColumn get unitCode => text().withDefault(const Constant('custom'))();
+
+  /// Weight of one unit in integer grams (e.g. `100000` for 100kg Bori).
+  IntColumn get weightGrams => integer()();
+
+  /// Empty bag tare weight per unit in integer grams.
+  IntColumn get tareGrams => integer().withDefault(const Constant(0))();
+
+  /// Default rate per packing unit in integer paisa (`0` = derive from Mun).
+  IntColumn get ratePaisa => integer().withDefault(const Constant(0))();
+
+  BoolColumn get isDefault => boolean().withDefault(const Constant(false))();
+  IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+  BoolColumn get isActive => boolean().withDefault(const Constant(true))();
+  DateTimeColumn get createdAt => dateTime().clientDefault(DateTime.now)();
+  DateTimeColumn get updatedAt => dateTime().clientDefault(DateTime.now)();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 /// POS vouchers / Mandi parchis (sales, purchases, receipts, payments, returns).
 @DataClassName('Voucher')
 class Vouchers extends Table {
@@ -281,6 +315,20 @@ final ps.Schema powerSyncSchema = ps.Schema([
     ps.Column.integer('created_at'),
     ps.Column.integer('updated_at'),
   ]),
+  ps.Table('product_packings', [
+    ps.Column.text('commodity_id'),
+    ps.Column.text('unit_name'),
+    ps.Column.text('urdu_unit_name'),
+    ps.Column.text('unit_code'),
+    ps.Column.integer('weight_grams'),
+    ps.Column.integer('tare_grams'),
+    ps.Column.integer('rate_paisa'),
+    ps.Column.integer('is_default'),
+    ps.Column.integer('sort_order'),
+    ps.Column.integer('is_active'),
+    ps.Column.integer('created_at'),
+    ps.Column.integer('updated_at'),
+  ]),
   ps.Table('vouchers', [
     ps.Column.text('voucher_number'),
     ps.Column.text('voucher_type'),
@@ -421,6 +469,41 @@ class GodownStockSummary {
       MandiMath.gramsToBori(totalWeightGrams, gramsPerBori: gramsPerBori);
 }
 
+/// Product ([Commodity]) paired with its ordered list of [ProductPacking]s
+/// (e.g. 100kg Bori, 50kg Katta, 40kg Mun, 1kg Retail).
+@immutable
+class ProductWithPackings {
+  const ProductWithPackings({
+    required this.product,
+    required this.packings,
+  });
+
+  final Commodity product;
+  final List<ProductPacking> packings;
+
+  /// Returns the default packing if marked, or the first packing if present.
+  ProductPacking? get defaultPacking {
+    if (packings.isEmpty) return null;
+    for (final p in packings) {
+      if (p.isDefault) return p;
+    }
+    return packings.first;
+  }
+
+  /// Effective rate in integer paisa for [packing]: uses explicit
+  /// [ProductPacking.ratePaisa] when `> 0`, otherwise derives proportionally
+  /// from [Commodity.defaultRatePerMunPaisa].
+  int effectiveRatePaisa(ProductPacking packing) {
+    if (packing.ratePaisa > 0) return packing.ratePaisa;
+    if (product.defaultRatePerMunPaisa <= 0) return 0;
+    return MandiMath.amountFromPerMunRate(
+      weightGrams: packing.weightGrams,
+      ratePerMunPaisa: product.defaultRatePerMunPaisa,
+      gramsPerMun: product.defaultGramsPerMun,
+    );
+  }
+}
+
 // =============================================================================
 // Drift Database
 // =============================================================================
@@ -430,6 +513,7 @@ class GodownStockSummary {
     Parties,
     Godowns,
     Commodities,
+    ProductPackings,
     Vouchers,
     VoucherItems,
     StockMovements,
@@ -452,7 +536,7 @@ class AppDatabase extends _$AppDatabase {
   final bool _managedByPowerSync;
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -463,7 +547,9 @@ class AppDatabase extends _$AppDatabase {
         },
         onUpgrade: (Migrator m, int from, int to) async {
           if (!_managedByPowerSync) {
-            // Add local-only schema migrations when needed.
+            if (from < 2) {
+              await m.createTable(productPackings);
+            }
           }
         },
       );
@@ -696,6 +782,135 @@ class AppDatabase extends _$AppDatabase {
         (s) => OrderingTerm(expression: s.createdAt, mode: OrderingMode.desc),
       ])
       ..limit(limit);
+    return query.watch();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Reactive Streams: Master Data (Godowns, Products + Packings, Parties)
+  // ---------------------------------------------------------------------------
+
+  /// Watches all [Godowns], optionally filtered by [activeOnly] and
+  /// [searchQuery] (matches name, code, or location).
+  Stream<List<Godown>> watchGodowns({
+    bool activeOnly = false,
+    String? searchQuery,
+  }) {
+    final query = select(godowns);
+    if (activeOnly) {
+      query.where((g) => g.isActive.equals(true));
+    }
+    if (searchQuery != null && searchQuery.trim().isNotEmpty) {
+      final pattern = '%${searchQuery.trim()}%';
+      query.where(
+        (g) =>
+            g.name.like(pattern) |
+            g.code.like(pattern) |
+            g.location.like(pattern),
+      );
+    }
+    query.orderBy([
+      (g) => OrderingTerm(expression: g.isActive, mode: OrderingMode.desc),
+      (g) => OrderingTerm(expression: g.name, mode: OrderingMode.asc),
+    ]);
+    return query.watch();
+  }
+
+  /// Watches all products ([Commodities]) joined with their [ProductPackings]
+  /// (e.g. 100kg Bori, 50kg Katta, 40kg Mun, 1kg Retail).
+  Stream<List<ProductWithPackings>> watchProductsWithPackings({
+    bool activeOnly = false,
+    String? searchQuery,
+  }) {
+    final joined = select(commodities).join([
+      leftOuterJoin(
+        productPackings,
+        productPackings.commodityId.equalsExp(commodities.id),
+      ),
+    ]);
+
+    if (activeOnly) {
+      joined.where(commodities.isActive.equals(true));
+    }
+    if (searchQuery != null && searchQuery.trim().isNotEmpty) {
+      final pattern = '%${searchQuery.trim()}%';
+      joined.where(
+        commodities.name.like(pattern) |
+            commodities.urduName.like(pattern) |
+            commodities.sku.like(pattern),
+      );
+    }
+
+    joined.orderBy([
+      OrderingTerm(
+        expression: commodities.isActive,
+        mode: OrderingMode.desc,
+      ),
+      OrderingTerm(
+        expression: commodities.name,
+        mode: OrderingMode.asc,
+      ),
+      OrderingTerm(
+        expression: productPackings.sortOrder,
+        mode: OrderingMode.asc,
+      ),
+      OrderingTerm(
+        expression: productPackings.weightGrams,
+        mode: OrderingMode.desc,
+      ),
+    ]);
+
+    return joined.watch().map((rows) {
+      final byId = <String, ({Commodity product, List<ProductPacking> packings})>{};
+      for (final row in rows) {
+        final commodity = row.readTable(commodities);
+        final packing = row.readTableOrNull(productPackings);
+        final entry = byId.putIfAbsent(
+          commodity.id,
+          () => (product: commodity, packings: <ProductPacking>[]),
+        );
+        if (packing != null && packing.isActive) {
+          entry.packings.add(packing);
+        }
+      }
+      return byId.values
+          .map(
+            (e) => ProductWithPackings(
+              product: e.product,
+              packings: e.packings,
+            ),
+          )
+          .toList();
+    });
+  }
+
+  /// Watches all [Parties], optionally filtered by [partyType], [activeOnly],
+  /// and [searchQuery] (matches English name, Urdu name, phone, or city).
+  Stream<List<Party>> watchParties({
+    String? partyType,
+    bool activeOnly = false,
+    String? searchQuery,
+  }) {
+    final query = select(parties);
+    if (activeOnly) {
+      query.where((p) => p.isActive.equals(true));
+    }
+    if (partyType != null && partyType.isNotEmpty) {
+      query.where((p) => p.partyType.equals(partyType));
+    }
+    if (searchQuery != null && searchQuery.trim().isNotEmpty) {
+      final pattern = '%${searchQuery.trim()}%';
+      query.where(
+        (p) =>
+            p.name.like(pattern) |
+            p.urduName.like(pattern) |
+            p.phone.like(pattern) |
+            p.city.like(pattern),
+      );
+    }
+    query.orderBy([
+      (p) => OrderingTerm(expression: p.isActive, mode: OrderingMode.desc),
+      (p) => OrderingTerm(expression: p.name, mode: OrderingMode.asc),
+    ]);
     return query.watch();
   }
 
